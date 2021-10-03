@@ -178,6 +178,38 @@ This API is not yet implemented.
 | `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
 | `in_play`  | JSON     | Boolean   | Whether the party is currently playing a campaign                            |
 
+### Start campaign
+Starts a campaign with a party. Requires that:
+- The party is not `in_play`.
+- Each member has a non-null `role` and `sheet_id`.
+- There is exactly one member with `role == "dungeonmaster"`.
+- There is at least one member with `role == "player"`.
+
+This API is not yet implemented.
+
+**Endpoint:** `POST /parties/<id>/start`, where `<id>` is the ID of the party.
+
+**Request Parameters:**
+| Key         | Location          | Type     | Description                                                  |
+| ----------- | ----------------- | -------- | ------------------------------------------------------------ |
+| `session`   | Session cookie    | String   | Cookie that authenticates a logged-in user                   |
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 200  | Success                      |
+| 400  | Improper request format      |
+| 401  | Invalid session cookie       |
+| 403  | User is not a party member   |
+
+**Response Body**:
+| Key        | Location | Type      | Description                                                                  |
+| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `id`       | JSON     | String    | The unique identifier of the party                                           |
+| `name`     | JSON     | String    | The name of the party                                                        |
+| `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
+| `in_play`  | JSON     | Boolean   | Whether the party is currently playing a campaign (will be `true`)           |
+
 ## Character Sheet APIs
 ### Generate character sheet
 placeholder
