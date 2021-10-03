@@ -1,6 +1,6 @@
-Abigail Fox
-Alexander Londal
-Alexis Covacha
-Daniel Liu
-Joe Richards
-Thomas Smith
+* Abigail Fox
+* Alexander Londal
+* Alexis Covacha
+* Daniel Liu
+* Joe Richards
+* Thomas Smith
