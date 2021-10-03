@@ -34,11 +34,11 @@ This API is not yet implemented.
 | `members`  | JSON     | Member[]  | An array containing a description of the current user's status in this party |
 
 ### View user parties
-View a list of all the parties to which the current user belongs.
+Retrieves a list of all the parties to which the current user belongs.
 
 This API is not yet implemented.
 
-**Endpoint:** `GET /parties`
+**Endpoint:** `GET /user/parties`
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -58,9 +58,42 @@ This API is not yet implemented.
 | `parties`  | JSON     | String[]  | An array of the IDs of all parties to which the current user belongs. |
 
 ### View party metadata
-placeholder
+Retrieves information about a party. The current user must belong to the party.
+
+This API is not yet implemented.
+
+**Endpoint:** `GET /parties/<id>`, where `<id>` is the ID of the party to view.
+
+**Request Parameters:**
+| Key         | Location          | Type   | Description                                   |
+| ----------- | ----------------- | ------ | --------------------------------------------- |
+| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 200  | Success                      |
+| 400  | Improper request format      |
+| 401  | Invalid session cookie       |
+| 403  | Unauthorized to view party   |
+
+**Response Body**:
+| Key        | Location | Type      | Description                                                                  |
+| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `id`       | JSON     | String    | A unique identifier for the newly-created party                              |
+| `name`     | JSON     | String    | The name of the party                                                        |
+| `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
+
+A `Member` is a JSON object containing:
+| Key        | Type    | Description                                                                                |
+| ---------- | --------| ------------------------------------------------------------------------------------------ |
+| `user_id`  | String  | A unique identifier of this user                                                           |
+| `sheet_id` | String  | A unique identifier of the character sheet that this member is using in this party         |
+| `role`     | String? | The role that this member has in this party, either `"dungeonmaster"`, `"player"`, or null |
+
 ### Join party
 placeholder
+
 ### Select role in party
 placeholder
 
