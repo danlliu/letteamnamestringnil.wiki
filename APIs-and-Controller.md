@@ -27,16 +27,41 @@ This API is not yet implemented.
 | 401  | Invalid session cookie       |
 
 **Response Body**:
-| Key        | Location | Type      | Description                                       |
-| ---------- | -------- | --------- | ------------------------------------------------- |
-| `id`       | JSON     | String    | A unique identifier for the newly-created party   |
-| `name`     | JSON     | String    | The name of the party                             |
+| Key        | Location | Type      | Description                                                                  |
+| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `id`       | JSON     | String    | A unique identifier for the newly-created party                              |
+| `name`     | JSON     | String    | The name of the party                                                        |
+| `members`  | JSON     | Member[]  | An array containing a description of the current user's status in this party |
 
 ### View user parties
-placeholder
+View a list of all the parties to which the current user belongs.
+
+This API is not yet implemented.
+
+**Endpoint:** `GET /parties`
+
+**Request Parameters:**
+| Key         | Location          | Type   | Description                                   |
+| ----------- | ----------------- | ------ | --------------------------------------------- |
+| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 200  | Success                      |
+| 400  | Improper request format      |
+| 401  | Invalid session cookie       |
+
+**Response Body**:
+| Key        | Location | Type      | Description                                                           |
+| ---------- | -------- | --------- | --------------------------------------------------------------------- |
+| `parties`  | JSON     | String[]  | An array of the IDs of all parties to which the current user belongs. |
+
 ### View party metadata
 placeholder
 ### Join party
+placeholder
+### Select role in party
 placeholder
 
 ## Character Sheet APIs
