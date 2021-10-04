@@ -71,12 +71,12 @@ This API is not yet implemented.
 | `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
 
 **Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 200  | Success                      |
-| 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-| 403  | Unauthorized to view party   |
+| Code | Description                                        |
+| ---- | -------------------------------------------------- |
+| 200  | Success                                            |
+| 400  | Improper request format                            |
+| 401  | Invalid session cookie                             |
+| 404  | Party not found or user is unauthorized to view it |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
@@ -134,12 +134,12 @@ This API is not yet implemented.
 | `role`      | Request body JSON | String?  | The desired role, either `"dungeonmaster"`, `"player"`, or `null`  |
 
 **Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 200  | Success                      |
-| 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-| 403  | User is not a party member   |
+| Code | Description                                          |
+| ---- | ---------------------------------------------------- |
+| 200  | Success                                              |
+| 400  | Improper request format                              |
+| 401  | Invalid session cookie                               |
+| 404  | User is not a party member or party does not exist   |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
@@ -163,12 +163,12 @@ This API is not yet implemented.
 | `sheet_id`  | Request body JSON | String?  | A unique identifier of the character sheet to use, or `null` |
 
 **Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 200  | Success                      |
-| 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-| 403  | User is not a party member   |
+| Code | Description                                          |
+| ---- | ---------------------------------------------------- |
+| 200  | Success                                              |
+| 400  | Improper request format                              |
+| 401  | Invalid session cookie                               |
+| 404  | User is not a party member or party does not exist   |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
@@ -195,12 +195,12 @@ This API is not yet implemented.
 | `session`   | Session cookie    | String   | Cookie that authenticates a logged-in user                   |
 
 **Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 200  | Success                      |
-| 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-| 403  | User is not a party member   |
+| Code | Description                                        |
+| ---- | -------------------------------------------------- |
+| 200  | Success                                            |
+| 400  | Improper request format                            |
+| 401  | Invalid session cookie                             |
+| 404  | User is not a party member or party does not exist |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
@@ -285,7 +285,27 @@ This API is not yet implemented.
 **Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json), including its new ID.
 
 ### View character sheet
-placeholder
+Retrieves an uploaded or generated character sheet.
+
+This API is not yet implemented.
+
+**Endpoint:** `GET /sheets/<id>`, where ID the ID of the character sheet to retrieve.
+
+**Request Parameters:**
+| Key          | Location          | Type            | Description                                                                         |
+| ------------ | ----------------- | --------------- | ----------------------------------------------------------------------------------- |
+| `session`    | Session cookie    | String          | Cookie that authenticates a logged-in user                                          |
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 200  | Success                      |
+| 400  | Improper request format      |
+| 401  | Invalid session cookie       |
+| 404  | Character sheet not found    |
+
+**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json), including its new ID.
+
 ### Update stats
 placeholder
 ### Update spell casts
