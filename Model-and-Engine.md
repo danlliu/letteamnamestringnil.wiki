@@ -3,3 +3,27 @@
 
 # Engine Architecture
 <img src="https://user-images.githubusercontent.com/42979377/135918714-825ad1b4-8746-4059-a80d-b626f0dcf315.png" alt="Engine architecture block diagram">
+
+## Training Data
+placeholder
+
+## Character Sheet Generator
+placeholder
+
+## Player Classifier
+placeholder
+
+## Core Data/CloudKit
+placeholder
+
+## Character Sheet Handler
+placeholder
+
+## Party Handler
+placeholder
+
+## Widget Handler
+placeholder
+
+## User (Front End)
+placeholder
