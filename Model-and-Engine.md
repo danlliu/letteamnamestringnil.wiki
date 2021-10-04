@@ -33,7 +33,7 @@ This program performs CRUD operations related to character sheets. Its API allow
 This component will be written in Swift and will run on users' phones.
 
 ## Party Handler
-This program performs CRUD operations related to parties. Its API allows [the User](#user) to perform party updates and the [Player Classifier](#character-sheet-generator) to store its synergy calculations. It will store data using [CloudKit](#core-datacloudkit).
+This program performs CRUD operations related to parties. Its API allows [the User](#user) to perform party updates and the [Player Classifier](#player-classifier) to store its synergy calculations. It will store data using [CloudKit](#core-datacloudkit).
 
 This component will be written in Swift and will run on users' phones.
 
