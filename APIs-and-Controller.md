@@ -466,4 +466,8 @@ This API is not yet implemented.
 | `synergy`  | JSON     | Float      | The synergy of the party, ranging from 0 (no synergy) to 100 (maximal synergy) |
 
 # Third-party SDKs
-placeholder
+Our front-end is written in Swift, and we plan to use only built-in SDKs there. We plan to use CloudKit to store some user data; we may end up storing party and character sheet data there too depending on CloudKit's capabilities.
+
+We do not plan to use any third-party web APIs.
+
+We do plan to use a third-party machine learning engine to generate our ML models. Right now, we are leaning toward TensorFlow.
