@@ -9,7 +9,7 @@ There are two main categories into which our engine components fall.
 
 The first category is the Python server, which will use Django. This is where the technical difficulty of our project lies. This server will create machine learning models and provide a REST-like API to run them.
 
-The second category is the app, which will run on user's phones in Swift. The app will access our main database, [CloudKit](#core-datacloudkit), directly. The app therefore performs most of our project's CRUD operations, and it also displays a nice UI to [the user](#user).
+The second category is the app, which will run on users' phones in Swift. The app will access our main database, [CloudKit](#core-datacloudkit), directly. The app therefore performs most of our project's CRUD operations, and it also displays a nice UI to [the user](#user).
 
 ## Training Data
 This is a database that will hold the data used to train our synergy classification and character sheet generation ML models. We plan to use PostgreSQL for this database. To construct this database, we will use scripts and manual work to clean data (character sheet PDFs) available on the official Dungeons & Dragons website.
@@ -25,7 +25,7 @@ This program will access the [Training Data database](#training-data) and use it
 This component will be written in Python using TensorFlow as part of our Django server.
 
 ## Core Data/CloudKit
-This component will store our app's production data (party data, character sheets, etc.). Apple's CloudKit allows us to use our user's iCloud storage to store our app data, and it also allows us to group users together in parties and make certain pieces of data accessible to all party members. This component is used by the [Character Sheet Handler](#character-sheet-handler) and [Party Handler](#party-handler) to store data.
+This component will store our app's production data (party data, character sheets, etc.). Apple's CloudKit allows us to use our users' iCloud storage to store our app data, and it also allows us to group users together in parties and make certain pieces of data accessible to all party members. This component is used by the [Character Sheet Handler](#character-sheet-handler) and [Party Handler](#party-handler) to store data.
 
 ## Character Sheet Handler
 This program performs CRUD operations related to character sheets. Its API allows [the User](#user) to perform manual character sheet operations and the [Character Sheet Generator](#character-sheet-generator) to store its generated character sheets. It will store data using [CloudKit](#core-datacloudkit).
