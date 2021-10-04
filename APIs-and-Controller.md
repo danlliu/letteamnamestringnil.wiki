@@ -1,4 +1,6 @@
 # APIs
+Note that right now we plan to use CloudKit as our main database, so the API will technically be Apple's CloudKit SDK. However, on this page, we have described even the CloudKit APIs as if they were HTTP APIs (for uniformity). Our CloudKit database's schemas will correspond to the request and response formats for our CloudKit APIs.
+
 ## Types
 - [Party Management APIs](#party-management-apis)
 - [Character Sheet APIs](#character-sheet-apis)
@@ -11,7 +13,7 @@ Creates a new party. The current user automatically joins this new party.
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /parties`
+**Endpoint:** CloudKit: `POST /parties`
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -39,7 +41,7 @@ Retrieves a list of all the parties to which the current user belongs.
 
 This API is not yet implemented.
 
-**Endpoint:** `GET /user/parties`
+**Endpoint:** CloudKit: `GET /user/parties`
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -63,7 +65,7 @@ Retrieves information about a party. The current user must belong to the party.
 
 This API is not yet implemented.
 
-**Endpoint:** `GET /parties/<id>`, where `<id>` is the ID of the party to view.
+**Endpoint:** CloudKit: `GET /parties/<id>`, where `<id>` is the ID of the party to view.
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -98,7 +100,7 @@ Attempts to join a party. Requires that the party is not `in_play`.
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /parties/<id>/join`, where `<id>` is the ID of the party to join.
+**Endpoint:** CloudKit: `POST /parties/<id>/join`, where `<id>` is the ID of the party to join.
 
 **Request Parameters:**
 | Key         | Location          | Type     | Description                                   |
@@ -125,7 +127,7 @@ Selects (or deselects) the current user's role within a party. Requires that the
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /parties/<id>/role`, where `<id>` is the ID of the party.
+**Endpoint:** CloudKit: `POST /parties/<id>/role`, where `<id>` is the ID of the party.
 
 **Request Parameters:**
 | Key         | Location          | Type     | Description                                                        |
@@ -154,7 +156,7 @@ Selects (or deselects) the current user's character sheet for a party. Requires 
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /parties/<id>/sheet`, where `<id>` is the ID of the party.
+**Endpoint:** CloudKit: `POST /parties/<id>/sheet`, where `<id>` is the ID of the party.
 
 **Request Parameters:**
 | Key         | Location          | Type     | Description                                                  |
@@ -187,7 +189,7 @@ Starts a campaign with a party. Requires that:
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /parties/<id>/start`, where `<id>` is the ID of the party.
+**Endpoint:** CloudKit: `POST /parties/<id>/start`, where `<id>` is the ID of the party.
 
 **Request Parameters:**
 | Key         | Location          | Type     | Description                                                  |
@@ -216,7 +218,7 @@ Generates a character sheet using machine learning. The user can optionally prov
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /sheets/generate`
+**Endpoint:** Python server: `POST /sheets/generate`
 
 **Request Parameters:**
 | Key          | Location          | Type     | Description                                                      |
@@ -267,7 +269,7 @@ Uploads an existing character sheet.
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /sheets`
+**Endpoint:** CloudKit: `POST /sheets`
 
 **Request Parameters:**
 | Key          | Location          | Type            | Description                                                                         |
@@ -289,7 +291,7 @@ Retrieves an uploaded or generated character sheet.
 
 This API is not yet implemented.
 
-**Endpoint:** `GET /sheets/<id>`, where `<id>` is the ID of the character sheet to retrieve.
+**Endpoint:** CloudKit: `GET /sheets/<id>`, where `<id>` is the ID of the character sheet to retrieve.
 
 **Request Parameters:**
 | Key          | Location          | Type            | Description                                                                         |
@@ -311,7 +313,7 @@ Updates part or all of a character sheet. Note that certain parts of a character
 
 This API is not yet implemented.
 
-**Endpoint:** `PUT /sheets/<id>`, where `<id>` is the ID of the character sheet to update.
+**Endpoint:** CloudKit: `PUT /sheets/<id>`, where `<id>` is the ID of the character sheet to update.
 
 **Request Parameters:**
 | Key          | Location          | Type                                   | Description                                |
@@ -335,7 +337,7 @@ Deletes a character sheet. Note that this will fail if a campaign has been start
 
 This API is not yet implemented.
 
-**Endpoint:** `DELETE /sheets/<id>`, where `<id>` is the ID of the character sheet to remove.
+**Endpoint:** CloudKit: `DELETE /sheets/<id>`, where `<id>` is the ID of the character sheet to remove.
 
 **Request Parameters:**
 | Key          | Location          | Type                                   | Description                                |
@@ -359,7 +361,7 @@ Creates a new widget.
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /parties/<id>/widgets`, where `<id>` is the ID of the party to create the widget in.
+**Endpoint:** CloudKit: `POST /parties/<id>/widgets`, where `<id>` is the ID of the party to create the widget in.
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -390,7 +392,7 @@ Retrieves the information from a widget.
 
 This API is not yet implemented.
 
-**Endpoint:** `GET /parties/<party_ud>/widgets/<widget_id>`, where `<party_id>` is the ID of the party and `<widget_id>` is the ID of the widget.
+**Endpoint:** CloudKit: `GET /parties/<party_ud>/widgets/<widget_id>`, where `<party_id>` is the ID of the party and `<widget_id>` is the ID of the widget.
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -420,7 +422,7 @@ Classifies a character sheet as a specific class using ML, ignoring the specifie
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /sheets/<id>/classify`, where `<id>` is the ID of the character sheet.
+**Endpoint:** Python server: `POST /sheets/<id>/classify`, where `<id>` is the ID of the character sheet.
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -445,7 +447,7 @@ Analyzes party synergy using ML.
 
 This API is not yet implemented.
 
-**Endpoint:** `POST /parties/<id>/analyze-synergy`, where `<id>` is the ID of the party.
+**Endpoint:** Python server: `POST /parties/<id>/analyze-synergy`, where `<id>` is the ID of the party.
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
@@ -466,8 +468,8 @@ This API is not yet implemented.
 | `synergy`  | JSON     | Float      | The synergy of the party, ranging from 0 (no synergy) to 100 (maximal synergy) |
 
 # Third-party SDKs
-Our front-end is written in Swift, and we plan to use only built-in SDKs there. We plan to use CloudKit to store some user data; we may end up storing party and character sheet data there too depending on CloudKit's capabilities.
+Our front-end is written in Swift, and we plan to use only built-in SDKs there. We plan to use CloudKit to store user and party data.
 
 We do not plan to use any third-party web APIs.
 
-We do plan to use a third-party machine learning engine to generate our ML models. Right now, we are leaning toward TensorFlow.
+We do plan to use various third-party dependencies within our backend — see [here](https://github.com/danlliu/letteamnamestringnil/wiki/Getting-Started#third-party-dependencies-1) and [here](https://github.com/danlliu/letteamnamestringnil/wiki/Getting-Started#third-party-dependencies-2) for more information.
