@@ -235,6 +235,7 @@ This API is not yet implemented.
 | 401  | Invalid session cookie       |
 
 **Response Body:** The response body is a JSON `CharacterSheet`, which looks like:
+<a id="charactersheet-json"></a>
 | Key             | Location | Type      | Description                                                                            |
 | --------------- | -------- | --------- | -------------------------------------------------------------------------------------- |
 | `id`            | JSON     | String    | The unique identifier of the new character sheet                                       |
@@ -269,10 +270,10 @@ This API is not yet implemented.
 **Endpoint:** `POST /sheets`
 
 **Request Parameters:**
-| Key          | Location          | Type            | Description                                                      |
-| ------------ | ----------------- | --------------- | ---------------------------------------------------------------- |
-| `session`    | Session cookie    | String          | Cookie that authenticates a logged-in user                       |
-| (many)       | Request body JSON | CharacterSheet  | The character sheet to upload (not including the `id` field)     |
+| Key          | Location          | Type            | Description                                                                         |
+| ------------ | ----------------- | --------------- | ----------------------------------------------------------------------------------- |
+| `session`    | Session cookie    | String          | Cookie that authenticates a logged-in user                                          |
+| (many)       | Request body JSON | [CharacterSheet](#charactersheet-json) | The character sheet to upload (not including the `id` field) |
 
 **Response Codes:**
 | Code | Description                  |
@@ -281,7 +282,7 @@ This API is not yet implemented.
 | 400  | Improper request format      |
 | 401  | Invalid session cookie       |
 
-**Response Body:** The response body is a full JSON `CharacterSheet`, including its new ID.
+**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json), including its new ID.
 
 ### View character sheet
 placeholder
