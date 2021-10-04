@@ -416,9 +416,54 @@ This API is not yet implemented.
 
 ## Synergy APIs
 ### Classify character sheet
-placeholder
+Classifies a character sheet as a specific class using ML, ignoring the specified class.
+
+This API is not yet implemented.
+
+**Endpoint:** `POST /sheets/<id>/classify`, where `<id>` is the ID of the character sheet.
+
+**Request Parameters:**
+| Key         | Location          | Type   | Description                                   |
+| ----------- | ----------------- | ------ | --------------------------------------------- |
+| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+
+**Response Codes:**
+| Code | Description                             |
+| ---- | --------------------------------------- |
+| 200  | Success                                 |
+| 400  | Improper request format                 |
+| 401  | Invalid session cookie                  |
+| 404  | Character sheet not found               |
+
+**Response Body:**
+| Key        | Location | Type       | Description                                                    |
+| ---------- | -------- | ---------- | -------------------------------------------------------------- |
+| `class`    | JSON     | String     | The class that the ML model classifies this character sheet as |
+
 ### Analyze party synergy
-placeholder
+Analyzes party synergy using ML.
+
+This API is not yet implemented.
+
+**Endpoint:** `POST /parties/<id>/analyze-synergy`, where `<id>` is the ID of the party.
+
+**Request Parameters:**
+| Key         | Location          | Type   | Description                                   |
+| ----------- | ----------------- | ------ | --------------------------------------------- |
+| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+
+**Response Codes:**
+| Code | Description                             |
+| ---- | --------------------------------------- |
+| 200  | Success                                 |
+| 400  | Improper request format                 |
+| 401  | Invalid session cookie                  |
+| 404  | Party not found or user is not a member |
+
+**Response Body:**
+| Key        | Location | Type       | Description                                                                    |
+| ---------- | -------- | ---------- | ------------------------------------------------------------------------------ |
+| `synergy`  | JSON     | Float      | The synergy of the party, ranging from 0 (no synergy) to 100 (maximal synergy) |
 
 # Third-party SDKs
 placeholder
