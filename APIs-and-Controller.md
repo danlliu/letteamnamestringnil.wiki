@@ -289,7 +289,7 @@ Retrieves an uploaded or generated character sheet.
 
 This API is not yet implemented.
 
-**Endpoint:** `GET /sheets/<id>`, where ID the ID of the character sheet to retrieve.
+**Endpoint:** `GET /sheets/<id>`, where `<id>` is the ID of the character sheet to retrieve.
 
 **Request Parameters:**
 | Key          | Location          | Type            | Description                                                                         |
@@ -311,7 +311,7 @@ Updates part or all of a character sheet. Note that certain parts of a character
 
 This API is not yet implemented.
 
-**Endpoint:** `PUT /sheets/<id>`, where ID the ID of the character sheet to update.
+**Endpoint:** `PUT /sheets/<id>`, where `<id>` is the ID of the character sheet to update.
 
 **Request Parameters:**
 | Key          | Location          | Type                                   | Description                                |
@@ -330,12 +330,12 @@ This API is not yet implemented.
 
 **Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json). If successful, this will be the same as the request body.
 
-### Removes character sheet
+### Remove character sheet
 Deletes a character sheet. Note that this will fail if a campaign has been started with that sheet.
 
 This API is not yet implemented.
 
-**Endpoint:** `DELETE /sheets/<id>`, where ID the ID of the character sheet to remove.
+**Endpoint:** `DELETE /sheets/<id>`, where `<id>` is the ID of the character sheet to remove.
 
 **Request Parameters:**
 | Key          | Location          | Type                                   | Description                                |
@@ -355,9 +355,64 @@ This API is not yet implemented.
 
 ## DM-only APIs
 ### Create widget
-placeholder
+Creates a new widget.
+
+This API is not yet implemented.
+
+**Endpoint:** `POST /parties/<id>/widgets`, where `<id>` is the ID of the party to create the widget in.
+
+**Request Parameters:**
+| Key         | Location          | Type   | Description                                   |
+| ----------- | ----------------- | ------ | --------------------------------------------- |
+| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+| `name`      | Request body JSON | String | A name for the widget                         |
+| `stat`      | Request body JSON | String | The stat to track using this widget           |
+
+**Response Codes:**
+| Code | Description                             |
+| ---- | --------------------------------------- |
+| 201  | Success                                 |
+| 400  | Improper request format                 |
+| 401  | Invalid session cookie                  |
+| 403  | User is not a DM in this party          |
+| 404  | Party not found or user is not a member |
+
+**Response Body:**
+| Key        | Location | Type       | Description                                          |
+| ---------- | -------- | ---------- | ---------------------------------------------------- |
+| `id`       | JSON     | String     | A unique identifier for the newly-created widget     |
+| `name`     | JSON     | String     | The name of the widget                               |
+| `stat`     | JSON     | String     | The stat to track using this widget                  |
+| `values`   | JSON     | Integer?{} | Values of the stat, keyed by user ID for each player |
+
 ### View widget
-placeholder
+Retrieves the information from a widget.
+
+This API is not yet implemented.
+
+**Endpoint:** `GET /parties/<party_ud>/widgets/<widget_id>`, where `<party_id>` is the ID of the party and `<widget_id>` is the ID of the widget.
+
+**Request Parameters:**
+| Key         | Location          | Type   | Description                                   |
+| ----------- | ----------------- | ------ | --------------------------------------------- |
+| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+
+**Response Codes:**
+| Code | Description                             |
+| ---- | --------------------------------------- |
+| 200  | Success                                 |
+| 400  | Improper request format                 |
+| 401  | Invalid session cookie                  |
+| 403  | User is not a DM in this party          |
+| 404  | Party not found or user is not a member |
+
+**Response Body:**
+| Key        | Location | Type       | Description                                          |
+| ---------- | -------- | ---------- | ---------------------------------------------------- |
+| `id`       | JSON     | String     | A unique identifier for the widget                   |
+| `name`     | JSON     | String     | The name of the widget                               |
+| `stat`     | JSON     | String     | The stat tracked using this widget                   |
+| `values`   | JSON     | Integer?{} | Values of the stat, keyed by user ID for each player |
 
 ## Synergy APIs
 ### Classify character sheet
