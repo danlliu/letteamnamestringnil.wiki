@@ -262,7 +262,27 @@ This API is not yet implemented.
 | `flaws`         | JSON     | String    | A description of the character's flaws.                                                |
 
 ### Upload character sheet
-placeholder
+Uploads an existing character sheet.
+
+This API is not yet implemented.
+
+**Endpoint:** `POST /sheets`
+
+**Request Parameters:**
+| Key          | Location          | Type            | Description                                                      |
+| ------------ | ----------------- | --------------- | ---------------------------------------------------------------- |
+| `session`    | Session cookie    | String          | Cookie that authenticates a logged-in user                       |
+| (many)       | Request body JSON | CharacterSheet  | The character sheet to upload (not including the `id` field)     |
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 200  | Success                      |
+| 400  | Improper request format      |
+| 401  | Invalid session cookie       |
+
+**Response Body:** The response body is a full JSON `CharacterSheet`, including its new ID.
+
 ### View character sheet
 placeholder
 ### Update stats
