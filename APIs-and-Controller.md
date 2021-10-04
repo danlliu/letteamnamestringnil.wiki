@@ -26,7 +26,7 @@ This API is not yet implemented.
 | 400  | Improper request format      |
 | 401  | Invalid session cookie       |
 
-**Response Body**:
+**Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `id`       | JSON     | String    | A unique identifier for the newly-created party                              |
@@ -53,7 +53,7 @@ This API is not yet implemented.
 | 400  | Improper request format      |
 | 401  | Invalid session cookie       |
 
-**Response Body**:
+**Response Body:**
 | Key        | Location | Type      | Description                                                           |
 | ---------- | -------- | --------- | --------------------------------------------------------------------- |
 | `parties`  | JSON     | String[]  | An array of the IDs of all parties to which the current user belongs. |
@@ -78,7 +78,7 @@ This API is not yet implemented.
 | 401  | Invalid session cookie       |
 | 403  | Unauthorized to view party   |
 
-**Response Body**:
+**Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `id`       | JSON     | String    | The unique identifier of the party                                           |
@@ -112,7 +112,7 @@ This API is not yet implemented.
 | 400  | Improper request format      |
 | 401  | Invalid session cookie       |
 
-**Response Body**:
+**Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `id`       | JSON     | String    | The unique identifier of the party                                           |
@@ -141,7 +141,7 @@ This API is not yet implemented.
 | 401  | Invalid session cookie       |
 | 403  | User is not a party member   |
 
-**Response Body**:
+**Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `id`       | JSON     | String    | The unique identifier of the party                                           |
@@ -170,7 +170,7 @@ This API is not yet implemented.
 | 401  | Invalid session cookie       |
 | 403  | User is not a party member   |
 
-**Response Body**:
+**Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `id`       | JSON     | String    | The unique identifier of the party                                           |
@@ -202,7 +202,7 @@ This API is not yet implemented.
 | 401  | Invalid session cookie       |
 | 403  | User is not a party member   |
 
-**Response Body**:
+**Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `id`       | JSON     | String    | The unique identifier of the party                                           |
@@ -212,7 +212,55 @@ This API is not yet implemented.
 
 ## Character Sheet APIs
 ### Generate character sheet
-placeholder
+Generates a character sheet using machine learning. The user can optionally provide suggestions for their character's class, background, race, and alignment.
+
+This API is not yet implemented.
+
+**Endpoint:** `POST /sheets/generate`
+
+**Request Parameters:**
+| Key          | Location          | Type     | Description                                                      |
+| ------------ | ----------------- | -------- | ---------------------------------------------------------------- |
+| `session`    | Session cookie    | String   | Cookie that authenticates a logged-in user                       |
+| `class`      | Request body JSON | String?  | A suggested class, e.g. "paladin".                               |
+| `background` | Request body JSON | String?  | A suggested background, e.g. "noble".                            |
+| `race`       | Request body JSON | String?  | A suggested race, e.g. "dwarf".                                  |
+| `alignment`  | Request body JSON | Integer? | A suggested alignment. 0 (lawful good) through 8 (chaotic evil). |
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 200  | Success                      |
+| 400  | Improper request format      |
+| 401  | Invalid session cookie       |
+
+**Response Body:** The response body is a JSON `CharacterSheet`, which looks like:
+| Key             | Location | Type      | Description                                                                            |
+| --------------- | -------- | --------- | -------------------------------------------------------------------------------------- |
+| `id`            | JSON     | String    | The unique identifier of the new character sheet                                       |
+| `class`         | JSON     | String    | The character's class, e.g. "paladin".                                                 |
+| `level`         | JSON     | Integer   | The character's level (starting at 1).                                                 |
+| `xp`            | JSON     | Integer   | The character's experience points.                                                     |
+| `background`    | JSON     | String    | The character's background, e.g. "noble".                                              |
+| `race`          | JSON     | String    | The character's race, e.g. "dwarf".                                                    |
+| `alignment`     | JSON     | Integer   | The character's alignment. 0 (lawful good) through 8 (chaotic evil).                   |
+| `stats`         | JSON     | Integer{} | The character's scores for each stat (integers for "strength", "dexterity", etc.).     |
+| `skills`        | JSON     | String[]  | The character's proficient skills (e.g. "acrobatics").                                 |
+| `perception`    | JSON     | Integer   | The character's passive wisdom/perception.                                             |
+| `proficiencies` | JSON     | String[]  | An array of the character's other proficiencies (e.g. "warhammers").                   |
+| `languages`     | JSON     | String[]  | Languages that the character knows.                                                    |
+| `saving_throws` | JSON     | String[]  | The character's proficient saving throws (e.g. "intelligence").                        |
+| `features`      | JSON     | String[]  | An array of the character's traits (e.g. "darkvision").                                |
+| `hit_dice`      | JSON     | Integer[] | A pair. The first element is the number of hit dice and the second is the type of die. |
+| `max_hp`        | JSON     | Integer   | The maximum number of hit points of the character.                                     |
+| `temporary_hp`  | JSON     | Integer   | Temporary hit points that the character has from spells or abilities.                  |
+| `spells`        | JSON     | String[]  | An array of spells that the character knows (e.g. "sacred flame").                     |
+| `equipment`     | JSON     | String[]  | An array of items that the character has (e.g. "greataxe").                            |
+| `personality`   | JSON     | String    | A description of the character's personality traits.                                   |
+| `ideals`        | JSON     | String    | A description of the character's ideals.                                               |
+| `bonds`         | JSON     | String    | A description of the character's bonds.                                                |
+| `flaws`         | JSON     | String    | A description of the character's flaws.                                                |
+
 ### Upload character sheet
 placeholder
 ### View character sheet
