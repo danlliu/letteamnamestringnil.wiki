@@ -22,7 +22,7 @@ This API is not yet implemented.
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
-| 200  | Success                      |
+| 201  | Success                      |
 | 400  | Improper request format      |
 | 401  | Invalid session cookie       |
 
@@ -230,7 +230,7 @@ This API is not yet implemented.
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
-| 200  | Success                      |
+| 201  | Success                      |
 | 400  | Improper request format      |
 | 401  | Invalid session cookie       |
 
@@ -278,7 +278,7 @@ This API is not yet implemented.
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
-| 200  | Success                      |
+| 201  | Success                      |
 | 400  | Improper request format      |
 | 401  | Invalid session cookie       |
 
@@ -304,16 +304,54 @@ This API is not yet implemented.
 | 401  | Invalid session cookie       |
 | 404  | Character sheet not found    |
 
-**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json), including its new ID.
+**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json).
 
-### Update stats
-placeholder
-### Update spell casts
-placeholder
-### Add notes
-placeholder
-### Add/delete inventory items
-placeholder
+### Update character sheet
+Updates part or all of a character sheet. Note that certain parts of a character sheet may not be able to be modified if a campaign has been started with that sheet.
+
+This API is not yet implemented.
+
+**Endpoint:** `PUT /sheets/<id>`, where ID the ID of the character sheet to update.
+
+**Request Parameters:**
+| Key          | Location          | Type                                   | Description                                |
+| ------------ | ----------------- | -------------------------------------- | ------------------------------------------ |
+| `session`    | Session cookie    | String                                 | Cookie that authenticates a logged-in user |
+| (many)       | Request body JSON | [CharacterSheet](#charactersheet-json) | The new version of the character sheet     |
+
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 200  | Success                      |
+| 400  | Improper request format      |
+| 401  | Invalid session cookie       |
+| 404  | Character sheet not found    |
+
+**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json). If successful, this will be the same as the request body.
+
+### Removes character sheet
+Deletes a character sheet. Note that this will fail if a campaign has been started with that sheet.
+
+This API is not yet implemented.
+
+**Endpoint:** `DELETE /sheets/<id>`, where ID the ID of the character sheet to remove.
+
+**Request Parameters:**
+| Key          | Location          | Type                                   | Description                                |
+| ------------ | ----------------- | -------------------------------------- | ------------------------------------------ |
+| `session`    | Session cookie    | String                                 | Cookie that authenticates a logged-in user |
+
+
+**Response Codes:**
+| Code | Description                  |
+| ---- | ---------------------------- |
+| 204  | Success                      |
+| 400  | Could not delete sheet       |
+| 401  | Invalid session cookie       |
+| 404  | Character sheet not found    |
+
+**Response Body:** The response body is empty.
 
 ## DM-only APIs
 ### Create widget
