@@ -9,20 +9,25 @@
 - Ability to go to joined games screen
 
 ## Joined Games Screen
+*Users reported less confusion with this layout*
 - Ability to view already-joined games
 - Ability to leave already-joined games
 - Name is displayed below each already-joined game
 - Ability to join a new game by entering a code
 
 ## Player View
+*Users averaged only 1.33 steps to switch between player and DM views with this layout*
 - Ability to go to edit character sheet screen
 - Ability to become DM
 - Join code is prominently displayed
 - Widgets are displayed
 - Ability to edit set of used widgets
 - Ability to edit values of certain widgets (e.g. HP)
+  - Added since 1 user failed to edit stats in our first layout, and users averaged 5.33 steps to edit stats in our second layout
+
 
 ## Edit Character Sheet Screen
+*Users averaged 2.33 steps to update their character sheets with this layout vs. 5.33 steps for the alternative*
 - Ability to generate a character sheet automatically
 - Ability to enter values for all fields on character sheet
 
