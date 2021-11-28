@@ -8,8 +8,7 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 - [Synergy APIs](#synergy-apis)
 
 ## Party Management APIs
-### Create party 
-`POST /parties`
+### Create party `POST /parties`
 Creates a new party. The current user automatically joins this new party. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes such as 400: Improper request format and 401: User is not logged in.
 
 **Response Codes:**
@@ -21,6 +20,7 @@ Creates a new party. The current user automatically joins this new party. This A
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `[unnamed]`| JSON     | String[]  | A list of parties the currently authenticated user is in.                    |
+
 
 ### View user parties
 Retrieves a list of all the parties to which the current user belongs.
