@@ -18,7 +18,9 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
-| 201  | Success                      |
+| 200  | Success                      |
+
+In the future, we should add additional error-checking response codes such as 
 | 400  | Improper request format      |
 | 401  | User is not logged in        |
 
