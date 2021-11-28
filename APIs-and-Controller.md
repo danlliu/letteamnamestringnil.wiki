@@ -1,5 +1,5 @@
 # APIs
-Note that right now we plan to use CloudKit as our main database, so the API will technically be Apple's CloudKit SDK. However, on this page, we have described even the CloudKit APIs as if they were HTTP APIs (for uniformity). Our CloudKit database's schemas will correspond to the request and response formats for our CloudKit APIs.
+Our backend consists of a Django server using PostgreSQL as a database. Django's authentication system is used to authenticate users. 
 
 ## Types
 - [Party Management APIs](#party-management-apis)
@@ -11,123 +11,87 @@ Note that right now we plan to use CloudKit as our main database, so the API wil
 ### Create party
 Creates a new party. The current user automatically joins this new party.
 
-This API is not yet implemented.
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
 
-**Endpoint:** CloudKit: `POST /parties`
-
-**Request Parameters:**
-| Key         | Location          | Type   | Description                                   |
-| ----------- | ----------------- | ------ | --------------------------------------------- |
-| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
-| `name`      | Request body JSON | String | A name for the new party                      |
+**Endpoint:** `POST /parties`
 
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
 | 201  | Success                      |
 | 400  | Improper request format      |
-| 401  | Invalid session cookie       |
+| 401  | User is not logged in        |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
-| `id`       | JSON     | String    | A unique identifier for the newly-created party                              |
-| `name`     | JSON     | String    | The name of the party                                                        |
-| `members`  | JSON     | Member[]  | An array containing a description of the current user's status in this party |
-| `in_play`  | JSON     | Boolean   | Whether the party is currently playing a campaign                            |
+| `[unnamed]`| JSON     | String[]  | A list of parties the currently authenticated user is in.                    |
 
 ### View user parties
 Retrieves a list of all the parties to which the current user belongs.
 
-This API is not yet implemented.
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
 
-**Endpoint:** CloudKit: `GET /user/parties`
-
-**Request Parameters:**
-| Key         | Location          | Type   | Description                                   |
-| ----------- | ----------------- | ------ | --------------------------------------------- |
-| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+**Endpoint:** `GET /user/parties`
 
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
 | 200  | Success                      |
 | 400  | Improper request format      |
-| 401  | Invalid session cookie       |
+| 401  | User is not logged in        |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                           |
 | ---------- | -------- | --------- | --------------------------------------------------------------------- |
-| `parties`  | JSON     | String[]  | An array of the IDs of all parties to which the current user belongs. |
+| `unnamed`  | JSON     | String[]  | An array of the IDs of all parties to which the current user belongs. |
 
 ### View party metadata
 Retrieves information about a party. The current user must belong to the party.
 
-This API is not yet implemented.
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)).
 
-**Endpoint:** CloudKit: `GET /parties/<id>`, where `<id>` is the ID of the party to view.
-
-**Request Parameters:**
-| Key         | Location          | Type   | Description                                   |
-| ----------- | ----------------- | ------ | --------------------------------------------- |
-| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+**Endpoint:** `GET /parties/<id>`, where `<id>` is the ID of the party to view.
 
 **Response Codes:**
 | Code | Description                                        |
 | ---- | -------------------------------------------------- |
 | 200  | Success                                            |
 | 400  | Improper request format                            |
-| 401  | Invalid session cookie                             |
-| 404  | Party not found or user is unauthorized to view it |
+| 401  | User is not logged in, or invalid party code       |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
-| `id`       | JSON     | String    | The unique identifier of the party                                           |
-| `name`     | JSON     | String    | The name of the party                                                        |
+| `code`     | JSON     | String    | The party code                                                               |
 | `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
-| `in_play`  | JSON     | Boolean   | Whether the party is currently playing a campaign                            |
 
 A `Member` is a JSON object containing:
 | Key        | Type    | Description                                                                                   |
 | ---------- | --------| --------------------------------------------------------------------------------------------- |
-| `user_id`  | String  | A unique identifier of this user                                                              |
-| `sheet_id` | String? | A unique identifier of the character sheet that this member is using in this party, or `null` |
-| `role`     | String? | The role that this member has in this party, either `"dungeonmaster"`, `"player"`, or `null`  |
+| `id`       | String  | The user's ID |
+| `username` | String  | The user's username |
 
 ### Join party
-Attempts to join a party. Requires that the party is not `in_play`.
+Attempts to join a party.
 
-This API is not yet implemented.
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L121)).
 
-**Endpoint:** CloudKit: `POST /parties/<id>/join`, where `<id>` is the ID of the party to join.
-
-**Request Parameters:**
-| Key         | Location          | Type     | Description                                   |
-| ----------- | ----------------- | -------- | --------------------------------------------- |
-| `session`   | Session cookie    | String   | Cookie that authenticates a logged-in user    |
+**Endpoint:** `POST /parties/<id>/join`, where `<id>` is the ID of the party to join.
 
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
-| 200  | Success                      |
+| 201  | Success                      |
 | 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-
-**Response Body:**
-| Key        | Location | Type      | Description                                                                  |
-| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
-| `id`       | JSON     | String    | The unique identifier of the party                                           |
-| `name`     | JSON     | String    | The name of the party                                                        |
-| `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
-| `in_play`  | JSON     | Boolean   | Whether the party is currently playing a campaign                            |
+| 401  | User is not logged in        |
 
 ### Select role in party
-Selects (or deselects) the current user's role within a party. Requires that the party is not `in_play`.
+Selects (or deselects) the current user's role within a party.
 
-This API is not yet implemented.
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L158))
 
-**Endpoint:** CloudKit: `POST /parties/<id>/role`, where `<id>` is the ID of the party.
+**Endpoint:** `POST /parties/<id>/role`, where `<id>` is the ID of the party.
 
 **Request Parameters:**
 | Key         | Location          | Type     | Description                                                        |
