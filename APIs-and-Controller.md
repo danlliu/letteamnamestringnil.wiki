@@ -11,8 +11,9 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 
 ### Create Party `POST /parties`
 This API creates a new party that the current user joins automatically. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes (400: Improper request format and 401: User is not logged in).
-&nbsp;
-&nbsp;
+<br>
+<br>
+
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
