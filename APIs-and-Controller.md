@@ -9,10 +9,10 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 
 ## Party Management APIs
 
+<br> 
+
 ### Create Party `POST /parties`
 This API creates a new party that the current user joins automatically. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes (400: Improper request format and 401: User is not logged in).
-<br>
-<br>
 
 **Response Codes:**
 | Code | Description                  |
@@ -24,9 +24,10 @@ This API creates a new party that the current user joins automatically. This API
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `[unnamed]`| JSON     | String[]  | A list of parties the currently authenticated user is in                     |
 
+<br>
 
 ### View Parties `GET /parties`
-This API returns a list of all the parties the current user is in. This API is implemented ([views.py (https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes (400: Improper request format and 401: User is not logged in).
+This API returns a list of all the parties the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes (400: Improper request format and 401: User is not logged in).
 
 **Response Codes:**
 | Code | Description                  |
@@ -38,6 +39,7 @@ This API returns a list of all the parties the current user is in. This API is i
 | ---------- | -------- | --------- | --------------------------------------------------------------------- |
 | `unnamed`  | JSON     | String[]  | An list of IDs for all the parties the user is in                     |
 
+<br>
 
 ### View Party Metadata `GET /parties/<id>`
 This API retrieves information about a party. The current user must belong to the party. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)). In the future, we should add additional error-checking response codes (400: Improper request format).
