@@ -9,9 +9,7 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 
 ## Party Management APIs
 ### Create party
-Creates a new party. The current user automatically joins this new party.
-
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+Creates a new party. The current user automatically joins this new party. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes such as 400: Improper request formate and 401: User is not logged in
 
 **Endpoint:** `POST /parties`
 
@@ -19,10 +17,6 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 | Code | Description                  |
 | ---- | ---------------------------- |
 | 200  | Success                      |
-
-In the future, we should add additional error-checking response codes such as 
-| 400  | Improper request format      |
-| 401  | User is not logged in        |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
