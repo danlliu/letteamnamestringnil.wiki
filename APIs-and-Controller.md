@@ -8,13 +8,14 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 - [Synergy APIs](#synergy-apis)
 
 ## Party Management APIs
-### Create party `POST /parties`
-This API creates a new party that the current user automatically joins. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes (400: Improper request format and 401: User is not logged in)
+
+### Create Party `POST /parties`
+This API creates a new party that the current user joins automatically. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes (400: Improper request format and 401: User is not logged in).
 
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
-| 200  | Success                      |
+| 201  | Success                      |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
@@ -22,44 +23,34 @@ This API creates a new party that the current user automatically joins. This API
 | `[unnamed]`| JSON     | String[]  | A list of parties the currently authenticated user is in                     |
 
 
-### View user parties
-Retrieves a list of all the parties to which the current user belongs.
-
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
-
-**Endpoint:** `GET /user/parties`
+### View Parties `GET /parties`
+This API returns a list of all the parties the current user is in. This API is implemented ([views.py (https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-checking response codes (400: Improper request format and 401: User is not logged in).
 
 **Response Codes:**
 | Code | Description                  |
 | ---- | ---------------------------- |
 | 200  | Success                      |
-| 400  | Improper request format      |
-| 401  | User is not logged in        |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                           |
 | ---------- | -------- | --------- | --------------------------------------------------------------------- |
-| `unnamed`  | JSON     | String[]  | An array of the IDs of all parties to which the current user belongs. |
+| `unnamed`  | JSON     | String[]  | An list of IDs for all the parties the user is in                     |
 
-### View party metadata
-Retrieves information about a party. The current user must belong to the party.
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)).
-
-**Endpoint:** `GET /parties/<id>`, where `<id>` is the ID of the party to view.
+### View Party Metadata `GET /parties/<id>`
+This API retrieves information about a party. The current user must belong to the party. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)). In the future, we should add additional error-checking response codes (400: Improper request format).
 
 **Response Codes:**
 | Code | Description                                        |
 | ---- | -------------------------------------------------- |
 | 200  | Success                                            |
-| 400  | Improper request format                            |
 | 401  | User is not logged in, or invalid party code       |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `code`     | JSON     | String    | The party code                                                               |
-| `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
+| `members`  | JSON     | Member[]  | A list of IDs and usernames for all members in this party                    |
 
 A `Member` is a JSON object containing:
 | Key        | Type    | Description                                                                                   |
