@@ -12,13 +12,13 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 ### Create Party - `POST /parties/`
 This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
 
-**Response Codes:**
+**Response Codes**
 | Code | Description            |
 | ---- | ---------------------- |
 | 201  | Success                |
 | 401  | User not authenticated |
 
-**Response Body:**
+**Response Body**
 | Key        | Location | Type      | Description                                                         |
 | ---------- | -------- | --------- | ------------------------------------------------------------------- |
 | `[unnamed]`| JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
@@ -28,13 +28,13 @@ This API first creates a new party (the current user joins automatically) then r
 ### View Parties - `GET /parties/`
 This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
 
-**Response Codes:**
+**Response Codes**
 | Code | Description            |
 | ---- | ---------------------- |
 | 200  | Success                |
 | 401  | User not authenticated |
 
-**Response Body:**
+**Response Body**
 | Key        | Location | Type      | Description                                                         |
 | ---------- | -------- | --------- | ------------------------------------------------------------------- |
 | `unnamed`  | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
@@ -44,24 +44,24 @@ This API returns a list of all the party IDs the current user is in. This API is
 ### View Party Metadata - `GET /parties/<party_id>/`
 This API returns information about a party. The current user must belong to the party for which the ID was specified. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)). In the future, we should add additional error-handling response codes (400: Improper request format).
 
-**Request Parameters:**
+**Request Parameters**
 | Key       | Location          | Type     | Description             |
 | --------- | ----------------- | -------- | ----------------------- |
 | `party_id`| Route Parameter   | String   | The unique party ID     |
 
-**Response Codes:**
+**Response Codes**
 | Code | Description                                     |
 | ---- | ----------------------------------------------- |
 | 200  | Success                                         |
 | 401  | User not authenticated or party code is invalid |
 
-**Response Body:**
+**Response Body**
 | Key        | Location | Type      | Description                                              |
 | ---------- | -------- | --------- | -------------------------------------------------------- |
 | `code`     | JSON     | String    | The unique party ID                                      |
 | `members`  | JSON     | Member[]  | A list of IDs and usernames for all members in the party |
 
-**`Member` is a JSON object containing:**
+**`Member` is a JSON object containing**
 | Key        | Type    | Description         |
 | ---------- | ------- | ------------------- |
 | `id`       | String  | The users ID        |
@@ -72,13 +72,13 @@ This API returns information about a party. The current user must belong to the 
 ### Join Party - `POST /parties/join/`
 This API allows the current user to join the party of the specified id. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L121)).
 
-**Request Parameters:**
+**Request Parameters**
 | Key       | Location          | Type     | Description                                        |
 | --------- | ----------------- | -------- | -------------------------------------------------- |
 | `code`    | Request body JSON | String   | The unique party ID                                |
 | `is_dm`   | Request body JSON | Boolean  | Whether the specified member is the Dungeon Master |
 
-**Response Codes:**
+**Response Codes**
 | Code | Description             |
 | ---- | ----------------------- |
 | 201  | Success                 |
@@ -90,7 +90,7 @@ This API allows the current user to join the party of the specified id. This API
 ### Select Party Role - `POST /parties/<party_id>/members/<member_id>/`
 This API selects (or deselects) the current user's role within a party. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L158))
 
-**Request Parameters:**
+**Request Parameters**
 | Key         | Location          | Type    | Description                                                                   |
 | ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
 | `party_id`  | Route Parameter   | String  | The unique party ID                                                           |
@@ -98,15 +98,15 @@ This API selects (or deselects) the current user's role within a party. This API
 | `isDm`      | Request body JSON | Boolean | Whether the specified member is the Dungeon Master                            |
 | `sheet`     | Request body JSON | Object  | The specified member's character sheet (see character sheet APIs for details) |
 
-**Response Codes:**
+**Response Codes**
 | Code | Description                                    |
-| ---- | -----------------------------------------------|
+| ---- | ---------------------------------------------- |
 | 200  | Success                                        |
 | 400  | Improper request format or member not in party |
 | 401  | User not authenticated                         |
 | 403  | User is not in party or party does not exist   |
 
-**Response Body:**
+**Response Body**
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `isDM`     | JSON     | Boolean   | Whether the specified member is the Dungeon Master                           |
