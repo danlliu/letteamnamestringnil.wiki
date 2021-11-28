@@ -1,7 +1,7 @@
 # APIs
 Our backend consists of a Django server using PostgreSQL as a database. Django's authentication system is used to authenticate users. 
 
-## Types
+## API Categories
 - [Party Management APIs](#party-management-apis)
 - [Character Sheet APIs](#character-sheet-apis)
 - [DM-only APIs](#dm-only-apis)
@@ -9,80 +9,94 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 
 ## Party Management APIs
 
-### Create Party `POST /parties/`
+### Create Party - `POST /parties/`
 This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
 
 **Response Codes:**
 | Code | Description            |
-| ---- | -----------------------|
+| ---- | ---------------------- |
 | 201  | Success                |
 | 401  | User not authenticated |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                         |
-| ---------- | -------- | --------- | --------------------------------------------------------------------|
+| ---------- | -------- | --------- | ------------------------------------------------------------------- |
 | `[unnamed]`| JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
 
-<br>
+<hr> 
 
-### View Parties `GET /parties/`
+### View Parties - `GET /parties/`
 This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
 
 **Response Codes:**
 | Code | Description            |
-| ---- | -----------------------|
+| ---- | ---------------------- |
 | 200  | Success                |
 | 401  | User not authenticated |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                                         |
-| ---------- | -------- | --------- | --------------------------------------------------------------------|
+| ---------- | -------- | --------- | ------------------------------------------------------------------- |
 | `unnamed`  | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
 
-<br>
+<hr> 
 
-### View Party Metadata `GET /parties/<id>`
+### View Party Metadata - `GET /parties/<party_id>/`
 This API returns information about a party. The current user must belong to the party for which the ID was specified. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)). In the future, we should add additional error-handling response codes (400: Improper request format).
+
+**Request Parameters:**
+| Key       | Location          | Type     | Description             |
+| --------- | ----------------- | -------- | ----------------------- |
+| `party_id`| Route Parameter   | String   | The unique party ID     |
 
 **Response Codes:**
 | Code | Description                                     |
-| ---- | ------------------------------------------------|
+| ---- | ----------------------------------------------- |
 | 200  | Success                                         |
 | 401  | User not authenticated or party code is invalid |
 
 **Response Body:**
 | Key        | Location | Type      | Description                                              |
-| ---------- | -------- | --------- | ---------------------------------------------------------|
-| `code`     | JSON     | String    | The party code                                           |
+| ---------- | -------- | --------- | -------------------------------------------------------- |
+| `code`     | JSON     | String    | The unique party ID                                      |
 | `members`  | JSON     | Member[]  | A list of IDs and usernames for all members in the party |
 
-`Member` is a JSON object containing:
+**`Member` is a JSON object containing:**
 | Key        | Type    | Description         |
-| ---------- | --------| --------------------|
+| ---------- | ------- | ------------------- |
 | `id`       | String  | The users ID        |
 | `username` | String  | The user's username |
 
-<br> 
+<hr> 
 
-### Join Party `POST /parties/join/`
+### Join Party - `POST /parties/join/`
 This API allows the current user to join the party of the specified id. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L121)).
+
+**Request Parameters:**
+| Key       | Location          | Type     | Description                                        |
+| --------- | ----------------- | -------- | -------------------------------------------------- |
+| `code`    | Request body JSON | String   | The unique party ID                                |
+| `is_dm`   | Request body JSON | Boolean  | Whether the specified member is the Dungeon Master |
 
 **Response Codes:**
 | Code | Description             |
-| ---- | ------------------------|
+| ---- | ----------------------- |
 | 201  | Success                 |
 | 400  | Improper request format |
 | 401  | User not authenticated  |
 
-<br> 
+<hr> 
 
-### Select Party Role `POST /parties/<partyID>/members/<memberID>`
+### Select Party Role - `POST /parties/<party_id>/members/<member_id>/`
 This API selects (or deselects) the current user's role within a party. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L158))
 
 **Request Parameters:**
-| Key     | Location          | Type     | Description                                                        |
-| --------| ----------------- | -------- | ------------------------------------------------------------------ |
-| `role`  | Request body JSON | String?  | The desired role, either `"dungeonmaster"`, `"player"`, or `null`  |
+| Key         | Location          | Type    | Description                                                                   |
+| ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
+| `party_id`  | Route Parameter   | String  | The unique party ID                                                           |
+| `member_id` | Route Parameter   | String  | The unique member ID                                                          |
+| `isDm`      | Request body JSON | Boolean | Whether the specified member is the Dungeon Master                            |
+| `sheet`     | Request body JSON | Object  | The specified member's character sheet (see character sheet APIs for details) |
 
 **Response Codes:**
 | Code | Description                                    |
@@ -96,9 +110,9 @@ This API selects (or deselects) the current user's role within a party. This API
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `isDM`     | JSON     | Boolean   | Whether the specified member is the Dungeon Master                           |
-| `sheet`    | JSON     | Object    | The specified member's character sheet (see character sheet APIs for details |                              
+| `sheet`    | JSON     | Object    | The specified member's character sheet (see character sheet APIs for details)|                              
 
-<br> 
+<hr> 
 
 ### Select character sheet for party
 Selects (or deselects) the current user's character sheet for a party. Requires that the party is not `in_play`.
