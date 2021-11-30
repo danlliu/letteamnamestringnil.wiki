@@ -2,10 +2,86 @@
 Our backend consists of a Django server using PostgreSQL as a database. Django's authentication system is used to authenticate users. 
 
 ## API Categories
+- [User Management APIs](#user-management-apis)
 - [Party Management APIs](#party-management-apis)
 - [Character Sheet APIs](#character-sheet-apis)
 - [DM-only APIs](#dm-only-apis)
 - [Synergy APIs](#synergy-apis)
+
+## User Management APIs
+
+### Create Account - `PUT /user/`
+This API creates a new user account.
+
+**Response Codes**
+| Code | Description            |
+| ---- | ---------------------- |
+| 200  | Success                |
+| 400  | Bad request format     |
+| 409  | User already exists    |
+
+**Response Body**
+| Key        | Location | Type      | Description         |
+| ---------- | -------- | --------- | ------------------- |
+| `id`       | JSON     | Number    | The user's ID       |
+| `username` | JSON     | String    | The user's username |
+| `email`    | JSON     | String    | The user's email    |
+
+<hr>
+
+### Login - `POST /user/`
+This API logs in the user to their account.
+
+**Response Codes**
+| Code | Description                    |
+| ---- | ------------------------------ |
+| 200  | Success                        |
+| 400  | Bad request format             |
+| 401  | Incorrect username or password |
+
+**Response Body**
+| Key        | Location | Type      | Description         |
+| ---------- | -------- | --------- | ------------------- |
+| `id`       | JSON     | Number    | The user's ID       |
+| `username` | JSON     | String    | The user's username |
+| `email`    | JSON     | String    | The user's email    |
+
+<hr>
+
+### View User Info - `GET /user/`
+This API views information about the user's account.
+
+**Response Codes**
+| Code | Description        |
+| ---- | ------------------ |
+| 200  | Success            |
+| 400  | Bad request format |
+| 401  | Not logged in      |
+
+**Response Body**
+| Key        | Location | Type      | Description         |
+| ---------- | -------- | --------- | ------------------- |
+| `id`       | JSON     | Number    | The user's ID       |
+| `username` | JSON     | String    | The user's username |
+| `email`    | JSON     | String    | The user's email    |
+
+<hr> 
+
+### View Parties - `GET /parties/`
+This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
+
+**Response Codes**
+| Code | Description            |
+| ---- | ---------------------- |
+| 200  | Success                |
+| 401  | User not authenticated |
+
+**Response Body**
+| Key        | Location | Type      | Description                                                         |
+| ---------- | -------- | --------- | ------------------------------------------------------------------- |
+| `unnamed`  | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
+
+<hr> 
 
 ## Party Management APIs
 
