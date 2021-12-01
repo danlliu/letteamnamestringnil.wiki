@@ -85,8 +85,12 @@ This API returns a list of all the party IDs the current user is in. This API is
 
 ## Party Management APIs
 
-### Create Party - `POST /parties/`
-This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+### Create Party
+This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in.
+
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+
+**Endpoint:** `POST /parties/`
 
 **Response Codes**
 | Code | Description             |
@@ -102,8 +106,12 @@ This API first creates a new party (the current user joins automatically) then r
 
 <hr> 
 
-### View Parties - `GET /parties/`
-This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+### View Parties
+This API returns a list of all the party IDs the current user is in. 
+
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+
+**Endpoint:** `GET /parties/`
 
 **Response Codes**
 | Code | Description             |
@@ -119,8 +127,12 @@ This API returns a list of all the party IDs the current user is in. This API is
 
 <hr> 
 
-### View Party Metadata - `GET /parties/<party_id>/`
-This API returns information about a party. The current user must belong to the party for which the ID was specified. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)).
+### View Party Metadata
+This API returns information about a party. The current user must belong to the party for which the ID was specified.
+
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)).
+
+**Endpoint:** `GET /parties/<party_id>/`
 
 **Request Parameters**
 | Key       | Location          | Type     | Description             |
@@ -147,8 +159,12 @@ This API returns information about a party. The current user must belong to the 
 
 <hr> 
 
-### Join Party - `POST /parties/join/`
-This API allows the current user to join the party of the specified id. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L121)).
+### Join Party
+This API allows the current user to join the party of the specified id. 
+
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L121)).
+
+**Endpoint:** Python server: `POST /parties/join/`
 
 **Request Parameters**
 | Key       | Location          | Type     | Description                                        |
@@ -166,47 +182,19 @@ This API allows the current user to join the party of the specified id. This API
 <hr> 
 
 ## Character Sheet APIs
-### Select Party Role/Character Sheet - `POST /parties/<party_code>/members/<member_id>/`
-This API selects (or deselects) the current user's role within a party. It also changes their character sheet if desired. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L158))
 
-**Request Parameters**
-| Key         | Location          | Type    | Description                                                                   |
-| ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
-| `party_code`| Route Parameter   | String  | The unique party code                                                         |
-| `member_id` | Route Parameter   | String  | The unique member ID                                                          |
-| `isDM`      | Request body JSON | Boolean | Whether the specified member should be the Dungeon Master                     |
-| `sheet`     | Request body JSON | [CharacterSheet](#charactersheet-json) | The character sheet to use (not including the `id` field) |
-
-**Response Codes**
-| Code | Description                                    |
-| ---- | ---------------------------------------------- |
-| 200  | Success                                        |
-| 400  | Improper request format or member not in party |
-| 401  | User not authenticated                         |
-| 403  | User is not in party or party does not exist   |
-
-**Response Body**
-| Key        | Location | Type      | Description                                                                  |
-| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
-| `isDM`     | JSON     | Boolean   | Whether the specified member is the Dungeon Master                           |
-| `sheet`    | JSON     | [CharacterSheet](#charactersheet-json) | The specified member's character sheet          |                              
-
-<hr>
-
-### Generate character sheet
-Generates a character sheet using machine learning. The user can optionally provide suggestions for their character's class, background, race, and alignment.
+### Generate Character Sheet
+Generates a character sheet using machine learning. The user can optionally provide suggestions for their character's class and alignment.
 
 This API is not yet implemented.
 
-**Endpoint:** Python server: `POST /sheets/generate`
+**Endpoint:** Python server: `POST /generate`
 
 **Request Parameters:**
 | Key          | Location          | Type     | Description                                                      |
 | ------------ | ----------------- | -------- | ---------------------------------------------------------------- |
 | `session`    | Session cookie    | String   | Cookie that authenticates a logged-in user                       |
-| `class`      | Request body JSON | String?  | A suggested class, e.g. "paladin".                               |
-| `background` | Request body JSON | String?  | A suggested background, e.g. "noble".                            |
-| `race`       | Request body JSON | String?  | A suggested race, e.g. "dwarf".                                  |
+| `class`      | Request body JSON | String   | A suggested class, e.g. "paladin".                               |
 | `alignment`  | Request body JSON | Integer? | A suggested alignment. 0 (lawful good) through 8 (chaotic evil). |
 
 **Response Codes:**
@@ -214,9 +202,9 @@ This API is not yet implemented.
 | ---- | ---------------------------- |
 | 201  | Success                      |
 | 400  | Improper request format      |
-| 401  | Invalid session cookie       |
+| 401  | Invalid authentication       |
 
-**Response Body:** The response body is a JSON `CharacterSheet`, which looks like:
+**Response Body:** The response body is a JSON `CharacterSheet`, which looks like (TODO: this is out of date):
 <a id="charactersheet-json"></a>
 | Key             | Location | Type      | Description                                                                            |
 | --------------- | -------- | --------- | -------------------------------------------------------------------------------------- |
@@ -244,7 +232,40 @@ This API is not yet implemented.
 | `bonds`         | JSON     | String    | A description of the character's bonds.                                                |
 | `flaws`         | JSON     | String    | A description of the character's flaws.                                                |
 
-### View character sheet
+<hr>
+
+### Update Party Role/Character Sheet
+This API selects (or deselects) the current user's role within a party. It also changes their character sheet if desired. 
+
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L158))
+
+**Endpoint:** Python server: `POST /parties/<party_code>/members/<member_id>/`
+
+**Request Parameters**
+| Key         | Location          | Type    | Description                                                                   |
+| ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
+| `party_code`| Route Parameter   | String  | The unique party code                                                         |
+| `member_id` | Route Parameter   | String  | The unique member ID                                                          |
+| `isDM`      | Request body JSON | Boolean | Whether the specified member should be the Dungeon Master                     |
+| `sheet`     | Request body JSON | [CharacterSheet](#charactersheet-json) | The character sheet to use |
+
+**Response Codes**
+| Code | Description                                    |
+| ---- | ---------------------------------------------- |
+| 200  | Success                                        |
+| 400  | Improper request format or member not in party |
+| 401  | User not authenticated                         |
+| 403  | User is not in party or party does not exist   |
+
+**Response Body**
+| Key        | Location | Type      | Description                                                                  |
+| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `isDM`     | JSON     | Boolean   | Whether the specified member is the Dungeon Master                           |
+| `sheet`    | JSON     | [CharacterSheet](#charactersheet-json) | The specified member's character sheet          |                              
+
+<hr>
+
+### View Member Character Sheet
 Retrieves an uploaded or generated character sheet.
 
 This API is implemented (TODO: link to code).
@@ -271,28 +292,107 @@ This API is implemented (TODO: link to code).
 
 <hr>
 
-### Remove character sheet
-Deletes a character sheet. Note that this will fail if a campaign has been started with that sheet.
+### Create NPC
+This API creates an NPC.
 
-This API is not yet implemented.
+This API is implemented (TODO: link to code).
 
-**Endpoint:** CloudKit: `DELETE /sheets/<id>`, where `<id>` is the ID of the character sheet to remove.
+**Endpoint:** Python server: `POST /parties/<party_code>/npcs/`
 
-**Request Parameters:**
-| Key          | Location          | Type                                   | Description                                |
-| ------------ | ----------------- | -------------------------------------- | ------------------------------------------ |
-| `session`    | Session cookie    | String                                 | Cookie that authenticates a logged-in user |
+**Request Parameters**
+| Key         | Location          | Type    | Description                             |
+| ----------- | ----------------- | ------  | --------------------------------------- |
+| `party_code`| Route Parameter   | String  | The unique party code                   |
 
+**Response Codes**
+| Code | Description                                    |
+| ---- | ---------------------------------------------- |
+| 200  | Success                                        |
+| 401  | Invalid authentication                         |
+| 403  | Not in party                                   |
+
+**Response Body**
+| Key        | Location | Type      | Description      |
+| ---------- | -------- | --------- | ---------------- |
+| `id`       | JSON     | Integer   | The new NPC's ID |
+
+### List NPCs
+This API lists all NPCs in a party.
+
+This API is implemented (TODO: link to code).
+
+**Endpoint:** Python server: `GET /parties/<party_code>/npcs/`
+
+**Request Parameters**
+| Key         | Location          | Type    | Description                             |
+| ----------- | ----------------- | ------  | --------------------------------------- |
+| `party_code`| Route Parameter   | String  | The unique party code                   |
+
+**Response Codes**
+| Code | Description                                    |
+| ---- | ---------------------------------------------- |
+| 200  | Success                                        |
+| 401  | Invalid authentication                         |
+| 403  | Not in party                                   |
+
+**Response Body**
+| Key        | Location | Type      | Description                               |
+| ---------- | -------- | --------- | ----------------------------------------- |
+| -          | JSON     | Integer[] | An array of all NPC IDs within this party |
+
+### Update NPC Character Sheet
+This API changes an NPC's character sheet.
+
+This API is implemented (TODO: link to code).
+
+**Endpoint:** Python server: `POST /parties/<party_code>/npcs/<npc_id>/`
+
+**Request Parameters**
+| Key         | Location          | Type    | Description                                                                   |
+| ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
+| `party_code`| Route Parameter   | String  | The unique party code                                                         |
+| `npc_id`    | Route Parameter   | String  | The unique NPC ID                                                             |
+| `sheet`     | Request body JSON | [CharacterSheet](#charactersheet-json) | The character sheet to use                     |
+
+**Response Codes**
+| Code | Description                                    |
+| ---- | ---------------------------------------------- |
+| 200  | Success                                        |
+| 400  | Improper request format                        |
+| 401  | Invalid authentication                         |
+
+**Response Body**
+| Key        | Location | Type      | Description                                                                  |
+| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `sheet`    | JSON     | [CharacterSheet](#charactersheet-json) | The specified NPC's character sheet             |                              
+
+<hr>
+
+### View NPC Character Sheet
+Retrieves an uploaded or generated NPC character sheet.
+
+This API is implemented (TODO: link to code).
+
+**Endpoint:** Python server: `GET /parties/<party_code>/npcs/<npc_id>/`.
+
+**Request Parameters**
+| Key         | Location          | Type    | Description                                                                   |
+| ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
+| `party_code`| Route Parameter   | String  | The unique party code                                                         |
+| `npc_id`    | Route Parameter   | String  | The unique NPC ID                                                             |
 
 **Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 204  | Success                      |
-| 400  | Could not delete sheet       |
-| 401  | Invalid session cookie       |
-| 404  | Character sheet not found    |
+| Code | Description                         |
+| ---- | ----------------------------------- |
+| 200  | Success                             |
+| 401  | Invalid authentication or NPC ID    |
 
-**Response Body:** The response body is empty.
+**Response Body**
+| Key        | Location | Type      | Description                                                                  |
+| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `sheet`    | JSON     | [CharacterSheet](#charactersheet-json) | The specified NPC's character sheet             | 
+
+<hr>
 
 ## Synergy APIs
 ### Classify character sheet
@@ -325,7 +425,7 @@ Analyzes spell synergy using ML.
 
 This API is not yet implemented.
 
-**Endpoint:** Python server: `POST /parties/<id>/analyze-synergy`, where `<id>` is the ID of the party.
+**Endpoint:** Python server: `POST /parties/<party code>/analyze-synergy`
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
