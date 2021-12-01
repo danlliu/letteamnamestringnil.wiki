@@ -9,8 +9,12 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 
 ## User Management APIs
 
-### Create Account - `PUT /user/`
+### Create Account
 This API creates a new user account.
+
+This API is implemented (TODO: link to code).
+
+**Endpoint:** Python server: `PUT /user/`
 
 **Response Codes**
 | Code | Description            |
@@ -28,8 +32,12 @@ This API creates a new user account.
 
 <hr>
 
-### Login - `POST /user/`
+### Login
 This API logs in the user to their account.
+
+This API is implemented (TODO: link to code).
+
+**Endpoint:** Python server: `POST /user/`
 
 **Response Codes**
 | Code | Description                    |
@@ -47,8 +55,12 @@ This API logs in the user to their account.
 
 <hr>
 
-### View User Info - `GET /user/`
+### View User Info
 This API views information about the user's account.
+
+This API is implemented (TODO: link to code).
+
+**Endpoint:** Python server: `GET /user/`
 
 **Response Codes**
 | Code | Description        |
@@ -66,8 +78,12 @@ This API views information about the user's account.
 
 <hr> 
 
-### View Parties - `GET /parties/`
-This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+### View Parties
+This API returns a list of all the party IDs the current user is in. 
+
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+
+**Endpoint:** Python server: `GET /parties/`
 
 **Response Codes**
 | Code | Description             |
