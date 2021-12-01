@@ -5,7 +5,6 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 - [User Management APIs](#user-management-apis)
 - [Party Management APIs](#party-management-apis)
 - [Character Sheet APIs](#character-sheet-apis)
-- [DM-only APIs](#dm-only-apis)
 - [Synergy APIs](#synergy-apis)
 
 ## User Management APIs
@@ -68,62 +67,65 @@ This API views information about the user's account.
 <hr> 
 
 ### View Parties - `GET /parties/`
-This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
+This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
 
 **Response Codes**
-| Code | Description            |
-| ---- | ---------------------- |
-| 200  | Success                |
-| 401  | User not authenticated |
+| Code | Description             |
+| ---- | ----------------------- |
+| 200  | Success                 |
+| 400  | Improper request format |
+| 401  | User not authenticated  |
 
 **Response Body**
-| Key        | Location | Type      | Description                                                         |
-| ---------- | -------- | --------- | ------------------------------------------------------------------- |
-| `unnamed`  | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
+| Key     | Location | Type      | Description                                                         |
+| ------- | -------- | --------- | ------------------------------------------------------------------- |
+| -       | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
 
 <hr> 
 
 ## Party Management APIs
 
 ### Create Party - `POST /parties/`
-This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
+This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
 
 **Response Codes**
-| Code | Description            |
-| ---- | ---------------------- |
-| 201  | Success                |
-| 401  | User not authenticated |
+| Code | Description             |
+| ---- | ----------------------- |
+| 200  | Success                 |
+| 400  | Improper request format |
+| 401  | User not authenticated  |
 
 **Response Body**
-| Key        | Location | Type      | Description                                                         |
-| ---------- | -------- | --------- | ------------------------------------------------------------------- |
-| `[unnamed]`| JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
+| Key     | Location | Type      | Description                                                         |
+| ------- | -------- | --------- | ------------------------------------------------------------------- |
+| -       | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
 
 <hr> 
 
 ### View Parties - `GET /parties/`
-This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)). In the future, we should add additional error-handling response codes (400: Improper request format).
+This API returns a list of all the party IDs the current user is in. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
 
 **Response Codes**
-| Code | Description            |
-| ---- | ---------------------- |
-| 200  | Success                |
-| 401  | User not authenticated |
+| Code | Description             |
+| ---- | ----------------------- |
+| 200  | Success                 |
+| 400  | Improper request format |
+| 401  | User not authenticated  |
 
 **Response Body**
-| Key        | Location | Type      | Description                                                         |
-| ---------- | -------- | --------- | ------------------------------------------------------------------- |
-| `unnamed`  | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
+| Key     | Location | Type      | Description                                                         |
+| ------- | -------- | --------- | ------------------------------------------------------------------- |
+| -       | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
 
 <hr> 
 
 ### View Party Metadata - `GET /parties/<party_id>/`
-This API returns information about a party. The current user must belong to the party for which the ID was specified. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)). In the future, we should add additional error-handling response codes (400: Improper request format).
+This API returns information about a party. The current user must belong to the party for which the ID was specified. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)).
 
 **Request Parameters**
 | Key       | Location          | Type     | Description             |
 | --------- | ----------------- | -------- | ----------------------- |
-| `party_id`| Route Parameter   | String   | The unique party ID     |
+| `party_id`| Route Parameter   | String   | The unique party code   |
 
 **Response Codes**
 | Code | Description                                     |
@@ -140,7 +142,7 @@ This API returns information about a party. The current user must belong to the 
 **`Member` is a JSON object containing**
 | Key        | Type    | Description         |
 | ---------- | ------- | ------------------- |
-| `id`       | String  | The users ID        |
+| `id`       | String  | The user's ID       |
 | `username` | String  | The user's username |
 
 <hr> 
@@ -151,7 +153,7 @@ This API allows the current user to join the party of the specified id. This API
 **Request Parameters**
 | Key       | Location          | Type     | Description                                        |
 | --------- | ----------------- | -------- | -------------------------------------------------- |
-| `code`    | Request body JSON | String   | The unique party ID                                |
+| `code`    | Request body JSON | String   | The unique party code                              |
 | `is_dm`   | Request body JSON | Boolean  | Whether the specified member is the Dungeon Master |
 
 **Response Codes**
@@ -163,16 +165,17 @@ This API allows the current user to join the party of the specified id. This API
 
 <hr> 
 
-### Select Party Role - `POST /parties/<party_id>/members/<member_id>/`
-This API selects (or deselects) the current user's role within a party. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L158))
+## Character Sheet APIs
+### Select Party Role/Character Sheet - `POST /parties/<party_code>/members/<member_id>/`
+This API selects (or deselects) the current user's role within a party. It also changes their character sheet if desired. This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L158))
 
 **Request Parameters**
 | Key         | Location          | Type    | Description                                                                   |
 | ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
-| `party_id`  | Route Parameter   | String  | The unique party ID                                                           |
+| `party_code`| Route Parameter   | String  | The unique party code                                                         |
 | `member_id` | Route Parameter   | String  | The unique member ID                                                          |
-| `isDm`      | Request body JSON | Boolean | Whether the specified member is the Dungeon Master                            |
-| `sheet`     | Request body JSON | Object  | The specified member's character sheet (see character sheet APIs for details) |
+| `isDM`      | Request body JSON | Boolean | Whether the specified member should be the Dungeon Master                     |
+| `sheet`     | Request body JSON | [CharacterSheet](#charactersheet-json) | The character sheet to use (not including the `id` field) |
 
 **Response Codes**
 | Code | Description                                    |
@@ -186,72 +189,10 @@ This API selects (or deselects) the current user's role within a party. This API
 | Key        | Location | Type      | Description                                                                  |
 | ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
 | `isDM`     | JSON     | Boolean   | Whether the specified member is the Dungeon Master                           |
-| `sheet`    | JSON     | Object    | The specified member's character sheet (see character sheet APIs for details)|                              
+| `sheet`    | JSON     | [CharacterSheet](#charactersheet-json) | The specified member's character sheet          |                              
 
-<hr> 
+<hr>
 
-### Select character sheet for party
-Selects (or deselects) the current user's character sheet for a party. Requires that the party is not `in_play`.
-
-This API is not yet implemented.
-
-**Endpoint:** CloudKit: `POST /parties/<id>/sheet`, where `<id>` is the ID of the party.
-
-**Request Parameters:**
-| Key         | Location          | Type     | Description                                                  |
-| ----------- | ----------------- | -------- | ------------------------------------------------------------ |
-| `session`   | Session cookie    | String   | Cookie that authenticates a logged-in user                   |
-| `sheet_id`  | Request body JSON | String?  | A unique identifier of the character sheet to use, or `null` |
-
-**Response Codes:**
-| Code | Description                                          |
-| ---- | ---------------------------------------------------- |
-| 200  | Success                                              |
-| 400  | Improper request format                              |
-| 401  | Invalid session cookie                               |
-| 404  | User is not a party member or party does not exist   |
-
-**Response Body:**
-| Key        | Location | Type      | Description                                                                  |
-| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
-| `id`       | JSON     | String    | The unique identifier of the party                                           |
-| `name`     | JSON     | String    | The name of the party                                                        |
-| `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
-| `in_play`  | JSON     | Boolean   | Whether the party is currently playing a campaign                            |
-
-### Start campaign
-Starts a campaign with a party. Requires that:
-- The party is not `in_play`.
-- Each member has a non-null `role` and `sheet_id`.
-- There is exactly one member with `role == "dungeonmaster"`.
-- There is at least one member with `role == "player"`.
-
-This API is not yet implemented.
-
-**Endpoint:** CloudKit: `POST /parties/<id>/start`, where `<id>` is the ID of the party.
-
-**Request Parameters:**
-| Key         | Location          | Type     | Description                                                  |
-| ----------- | ----------------- | -------- | ------------------------------------------------------------ |
-| `session`   | Session cookie    | String   | Cookie that authenticates a logged-in user                   |
-
-**Response Codes:**
-| Code | Description                                        |
-| ---- | -------------------------------------------------- |
-| 200  | Success                                            |
-| 400  | Improper request format                            |
-| 401  | Invalid session cookie                             |
-| 404  | User is not a party member or party does not exist |
-
-**Response Body:**
-| Key        | Location | Type      | Description                                                                  |
-| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
-| `id`       | JSON     | String    | The unique identifier of the party                                           |
-| `name`     | JSON     | String    | The name of the party                                                        |
-| `members`  | JSON     | Member[]  | An array containing a description of all members' statuses in this party     |
-| `in_play`  | JSON     | Boolean   | Whether the party is currently playing a campaign (will be `true`)           |
-
-## Character Sheet APIs
 ### Generate character sheet
 Generates a character sheet using machine learning. The user can optionally provide suggestions for their character's class, background, race, and alignment.
 
@@ -303,73 +244,32 @@ This API is not yet implemented.
 | `bonds`         | JSON     | String    | A description of the character's bonds.                                                |
 | `flaws`         | JSON     | String    | A description of the character's flaws.                                                |
 
-### Upload character sheet
-Uploads an existing character sheet.
-
-This API is not yet implemented.
-
-**Endpoint:** CloudKit: `POST /sheets`
-
-**Request Parameters:**
-| Key          | Location          | Type            | Description                                                                         |
-| ------------ | ----------------- | --------------- | ----------------------------------------------------------------------------------- |
-| `session`    | Session cookie    | String          | Cookie that authenticates a logged-in user                                          |
-| (many)       | Request body JSON | [CharacterSheet](#charactersheet-json) | The character sheet to upload (not including the `id` field) |
-
-**Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 201  | Success                      |
-| 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-
-**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json), including its new ID.
-
 ### View character sheet
 Retrieves an uploaded or generated character sheet.
 
-This API is not yet implemented.
+This API is implemented (TODO: link to code).
 
-**Endpoint:** CloudKit: `GET /sheets/<id>`, where `<id>` is the ID of the character sheet to retrieve.
+**Endpoint:** Python server: `GET /parties/<party_code>/members/<member_id>/`.
 
-**Request Parameters:**
-| Key          | Location          | Type            | Description                                                                         |
-| ------------ | ----------------- | --------------- | ----------------------------------------------------------------------------------- |
-| `session`    | Session cookie    | String          | Cookie that authenticates a logged-in user                                          |
-
-**Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 200  | Success                      |
-| 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-| 404  | Character sheet not found    |
-
-**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json).
-
-### Update character sheet
-Updates part or all of a character sheet. Note that certain parts of a character sheet may not be able to be modified if a campaign has been started with that sheet.
-
-This API is not yet implemented.
-
-**Endpoint:** CloudKit: `PUT /sheets/<id>`, where `<id>` is the ID of the character sheet to update.
-
-**Request Parameters:**
-| Key          | Location          | Type                                   | Description                                |
-| ------------ | ----------------- | -------------------------------------- | ------------------------------------------ |
-| `session`    | Session cookie    | String                                 | Cookie that authenticates a logged-in user |
-| (many)       | Request body JSON | [CharacterSheet](#charactersheet-json) | The new version of the character sheet     |
-
+**Request Parameters**
+| Key         | Location          | Type    | Description                                                                   |
+| ----------- | ----------------- | ------  | ----------------------------------------------------------------------------- |
+| `party_code`| Route Parameter   | String  | The unique party code                                                         |
+| `member_id` | Route Parameter   | String  | The unique member ID                                                          |
 
 **Response Codes:**
-| Code | Description                  |
-| ---- | ---------------------------- |
-| 200  | Success                      |
-| 400  | Improper request format      |
-| 401  | Invalid session cookie       |
-| 404  | Character sheet not found    |
+| Code | Description                         |
+| ---- | ----------------------------------- |
+| 200  | Success                             |
+| 401  | Invalid authentication or member ID |
 
-**Response Body:** The response body is a full JSON [`CharacterSheet`](#charactersheet-json). If successful, this will be the same as the request body.
+**Response Body**
+| Key        | Location | Type      | Description                                                                  |
+| ---------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `isDM`     | JSON     | Boolean   | Whether the specified member is the Dungeon Master                           |
+| `sheet`    | JSON     | [CharacterSheet](#charactersheet-json) | The specified member's character sheet          | 
+
+<hr>
 
 ### Remove character sheet
 Deletes a character sheet. Note that this will fail if a campaign has been started with that sheet.
@@ -393,67 +293,6 @@ This API is not yet implemented.
 | 404  | Character sheet not found    |
 
 **Response Body:** The response body is empty.
-
-## DM-only APIs
-### Create widget
-Creates a new widget.
-
-This API is not yet implemented.
-
-**Endpoint:** CloudKit: `POST /parties/<id>/widgets`, where `<id>` is the ID of the party to create the widget in.
-
-**Request Parameters:**
-| Key         | Location          | Type   | Description                                   |
-| ----------- | ----------------- | ------ | --------------------------------------------- |
-| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
-| `name`      | Request body JSON | String | A name for the widget                         |
-| `stat`      | Request body JSON | String | The stat to track using this widget           |
-
-**Response Codes:**
-| Code | Description                             |
-| ---- | --------------------------------------- |
-| 201  | Success                                 |
-| 400  | Improper request format                 |
-| 401  | Invalid session cookie                  |
-| 403  | User is not a DM in this party          |
-| 404  | Party not found or user is not a member |
-
-**Response Body:**
-| Key        | Location | Type       | Description                                          |
-| ---------- | -------- | ---------- | ---------------------------------------------------- |
-| `id`       | JSON     | String     | A unique identifier for the newly-created widget     |
-| `name`     | JSON     | String     | The name of the widget                               |
-| `stat`     | JSON     | String     | The stat to track using this widget                  |
-| `values`   | JSON     | Integer?{} | Values of the stat, keyed by user ID for each player |
-
-### View widget
-Retrieves the information from a widget.
-
-This API is not yet implemented.
-
-**Endpoint:** CloudKit: `GET /parties/<party_ud>/widgets/<widget_id>`, where `<party_id>` is the ID of the party and `<widget_id>` is the ID of the widget.
-
-**Request Parameters:**
-| Key         | Location          | Type   | Description                                   |
-| ----------- | ----------------- | ------ | --------------------------------------------- |
-| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
-
-**Response Codes:**
-| Code | Description                             |
-| ---- | --------------------------------------- |
-| 200  | Success                                 |
-| 400  | Improper request format                 |
-| 401  | Invalid session cookie                  |
-| 403  | User is not a DM in this party          |
-| 404  | Party not found or user is not a member |
-
-**Response Body:**
-| Key        | Location | Type       | Description                                          |
-| ---------- | -------- | ---------- | ---------------------------------------------------- |
-| `id`       | JSON     | String     | A unique identifier for the widget                   |
-| `name`     | JSON     | String     | The name of the widget                               |
-| `stat`     | JSON     | String     | The stat tracked using this widget                   |
-| `values`   | JSON     | Integer?{} | Values of the stat, keyed by user ID for each player |
 
 ## Synergy APIs
 ### Classify character sheet
@@ -482,7 +321,7 @@ This API is not yet implemented.
 | `class`    | JSON     | String     | The class that the ML model classifies this character sheet as |
 
 ### Analyze party synergy
-Analyzes party synergy using ML.
+Analyzes spell synergy using ML.
 
 This API is not yet implemented.
 
@@ -502,13 +341,11 @@ This API is not yet implemented.
 | 404  | Party not found or user is not a member |
 
 **Response Body:**
-| Key        | Location | Type       | Description                                                                    |
-| ---------- | -------- | ---------- | ------------------------------------------------------------------------------ |
-| `synergy`  | JSON     | Float      | The synergy of the party, ranging from 0 (no synergy) to 100 (maximal synergy) |
+| Key        | Location | Type       | Description                                                                             |
+| ---------- | -------- | ---------- | --------------------------------------------------------------------------------------- |
+| `synergy`  | JSON     | Float      | The synergy of the party's spells, ranging from 0 (no synergy) to 100 (maximal synergy) |
 
 # Third-party SDKs
-Our front-end is written in Swift, and we plan to use only built-in SDKs there. We plan to use CloudKit to store user and party data.
-
-We do not plan to use any third-party web APIs.
+Our front-end is written in Swift, and we use only built-in SDKs there.
 
 We do plan to use various third-party dependencies within our backend — see [here](https://github.com/danlliu/letteamnamestringnil/wiki/Getting-Started#third-party-dependencies-1) and [here](https://github.com/danlliu/letteamnamestringnil/wiki/Getting-Started#third-party-dependencies-2) for more information.
