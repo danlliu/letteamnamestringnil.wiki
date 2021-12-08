@@ -104,7 +104,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 ### Create Party
 This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in.
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L52).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L52)).
 
 **Endpoint:** `POST /parties/`
 
