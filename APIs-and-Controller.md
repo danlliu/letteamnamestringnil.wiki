@@ -412,7 +412,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 **Response Body:**
 | Key        | Location | Type       | Description                         |
 | ---------- | -------- | ---------- | ----------------------------------- |
-| `spells`   | JSON     | Spells[]   | List of party spell descriptions    |
+| `Spells`   | JSON     | Spells[]   | List of party spell descriptions    |
 
 **`Spells` is a list containing**
 | Key          | Type    | Description                             |
@@ -422,7 +422,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 | `spell_type` | String  | The spell type (ATK, HEAL, or DEF/UTIL) |
 | `damage_type`| String  | The spell damage type (ATK spells only) |
 | `damage_done`| String  | The spell damage (ATK spells only)      |
-| 'healing'    | String  | The spell healing (HEAL spells only)    |
+| `healing`    | String  | The spell healing (HEAL spells only)    |
 | `range`      | String  | The spell range (ATK/HEAL spells only)  |
 
 
