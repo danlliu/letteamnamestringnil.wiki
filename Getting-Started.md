@@ -25,4 +25,6 @@ Our machine learning engine generates models that the backend uses to generate c
 ## Third-Party Dependencies
 - TensorFlow
 - NumPy
-- pdfminer.six
+- Pandas
+- SKLearn
+- Tqdm
