@@ -390,55 +390,43 @@ This API is implemented (TODO: link to code).
 <hr>
 
 ## Synergy APIs
-### Classify character sheet
-Classifies a character sheet as a specific class using ML, ignoring the specified class.
-
-This API is not yet implemented.
-
-**Endpoint:** Python server: `POST /sheets/<id>/classify`, where `<id>` is the ID of the character sheet.
-
-**Request Parameters:**
-| Key         | Location          | Type   | Description                                   |
-| ----------- | ----------------- | ------ | --------------------------------------------- |
-| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
-
-**Response Codes:**
-| Code | Description                             |
-| ---- | --------------------------------------- |
-| 200  | Success                                 |
-| 400  | Improper request format                 |
-| 401  | Invalid session cookie                  |
-| 404  | Character sheet not found               |
-
-**Response Body:**
-| Key        | Location | Type       | Description                                                    |
-| ---------- | -------- | ---------- | -------------------------------------------------------------- |
-| `class`    | JSON     | String     | The class that the ML model classifies this character sheet as |
-
 ### Analyze party synergy
-Analyzes spell synergy using ML.
 
-This API is not yet implemented.
+This API returns a list summarizing every spell for every player in the party. This information provides useful information to identify potential spell synergies, unique to the current game.    
 
-**Endpoint:** Python server: `POST /parties/<party code>/analyze-synergy`
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/4226167b1580563d40231a399d373c48bb8826e0/backend/django/app/views.py#L215)).
+
+**Endpoint:** Python Server: `GET /parties/<party_code>/spells/`
 
 **Request Parameters:**
 | Key         | Location          | Type   | Description                                   |
 | ----------- | ----------------- | ------ | --------------------------------------------- |
-| `session`   | Session cookie    | String | Cookie that authenticates a logged-in user    |
+| `party_code`| Route Parameter   | String | The unique party code                         |
 
 **Response Codes:**
 | Code | Description                             |
 | ---- | --------------------------------------- |
 | 200  | Success                                 |
-| 400  | Improper request format                 |
-| 401  | Invalid session cookie                  |
-| 404  | Party not found or user is not a member |
+| 403  | Party not found or user is not a member |
 
 **Response Body:**
-| Key        | Location | Type       | Description                                                                             |
-| ---------- | -------- | ---------- | --------------------------------------------------------------------------------------- |
-| `synergy`  | JSON     | Float      | The synergy of the party's spells, ranging from 0 (no synergy) to 100 (maximal synergy) |
+| Key        | Location | Type       | Description                         |
+| ---------- | -------- | ---------- | ----------------------------------- |
+| `spells`   | JSON     | Spells[]   | List of party spell descriptions    |
+
+**`Spells` is a list containing**
+| Key          | Type    | Description                             |
+| ------------ | ------- | --------------------------------------- |
+| `spell_lvl`  | Integer | The spell level                         |
+| `username`   | String  | The spell owner's username              |
+| `spell_type` | String  | The spell type (ATK, HEAL, or DEF/UTIL) |
+| `damage_type`| String  | The spell damage type (ATK spells only) |
+| `damage_done`| String  | The spell damage (ATK spells only)      |
+| 'healing'    | String  | The spell healing (HEAL spells only)    |
+| `range`      | String  | The spell range (ATK/HEAL spells only)  |
+
+
+<hr>
 
 # Third-party SDKs
 Our front-end is written in Swift, and we use only built-in SDKs there.
