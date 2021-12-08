@@ -12,12 +12,14 @@ The first category is the Python server, which will use Django. This is where th
 The second category is the app, which will run on users' phones in Swift. The app will access our main database, [CloudKit](#core-datacloudkit), directly. The app therefore performs most of our project's CRUD operations, and it also displays a nice UI to [the user](#user).
 
 ## Training Data
-This is a database that will hold the data used to train our synergy classification and character sheet generation ML models. We plan to use PostgreSQL for this database. To construct this database, we will use scripts and manual work to clean data (character sheet PDFs) available on the official Dungeons & Dragons website.
+This is a database that will hold the data used to train our synergy classification and character sheet generation ML models. We plan to use PostgreSQL for this database. To construct this database, we will use scripts and manual work to clean data (character sheet PDFs) available on the official Dungeons & Dragons website, as well as 3rd party, player made websites like [Kassoon](https://www.kassoon.com/).
 
 ## Character Sheet Generator
 This program will access the [Training Data database](#training-data) as well as locally stored training data (used for initial training) and use it to create a model to generate character sheets. This component's API will allow the user to suggest certain parts of the character sheet (class, alignment, race, and level), which will be incorporated into the generation process. After a character sheet has been generated, this component will send the sheet to the [Character Sheet Handler](#character-sheet-handler), which will store it and send it to the user.
 
-In order to follow the character creation rules of Dungeons and Dragons and to create more accurate models, creation is done is multiple stages, and certain meaningless factors are chosen at random (or pseudo-random) in order to create some variety between generated characters.
+In order to follow the character creation rules of Dungeons & Dragons and to create more accurate models, creation is done is multiple stages, and certain meaningless factors are chosen at random (or pseudo-random) in order to create some variety between generated characters.
+
+The model is modular, allowing for changes to what attributes effect different generations.  However, these changes cannot be made on the fly, due to the amount of time and processing power it takes to generate these models.
 
 This component will be written in Python using TensorFlow and Keras as part of our Django server.
 
