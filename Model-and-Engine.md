@@ -12,7 +12,7 @@ The first category is the Python server, which will use Django. This is where th
 The second category is the app, which will run on users' phones in Swift. The app will access our main database, [CloudKit](#core-datacloudkit), directly. The app therefore performs most of our project's CRUD operations, and it also displays a nice UI to [the user](#user).
 
 ## Training Data
-This is a database that will hold the data used to train our synergy classification and character sheet generation ML models. We plan to use PostgreSQL for this database. To construct this database, we will use scripts and manual work to clean data (character sheet PDFs) available on the official Dungeons & Dragons website, as well as 3rd party, player made websites like [Kassoon](https://www.kassoon.com/).
+This is a database that will hold the data used to train our synergy classification and character sheet generation ML models. The database is being stored as a Pandas dataframe, as it is far less computationally expensive to work with than a traditional SQL/noSQL database. To construct this database, we will use scripts and manual work to clean data (character sheet PDFs) available on the official Dungeons & Dragons website, as well as 3rd party, player made websites like [Kassoon](https://www.kassoon.com/).  Currently, there are 18,000 character sheets being used as training data.
 
 Initial training data was collected using Python (in the form of Jupyer Notebooks) and BeautifulSoup, or was collected manually.
 
