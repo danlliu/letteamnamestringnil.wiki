@@ -12,7 +12,7 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 ### Create Account
 This API creates a new user account.
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L86)).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L17)).
 
 **Endpoint:** Python server: `PUT /user/`
 
@@ -35,7 +35,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 ### Login
 This API logs in the user to their account.
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L86)).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L17)).
 
 **Endpoint:** Python server: `POST /user/`
 
@@ -58,7 +58,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 ### View User Info
 This API views information about the user's account.
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L86)).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L17)).
 
 **Endpoint:** Python server: `GET /user/`
 
@@ -81,7 +81,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 ### View Parties
 This API returns a list of all the party IDs the current user is in. 
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L52)).
 
 **Endpoint:** Python server: `GET /parties/`
 
@@ -104,30 +104,9 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 ### Create Party
 This API first creates a new party (the current user joins automatically) then returns a list of all the part IDs the current user is in.
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L52).
 
 **Endpoint:** `POST /parties/`
-
-**Response Codes**
-| Code | Description             |
-| ---- | ----------------------- |
-| 200  | Success                 |
-| 400  | Improper request format |
-| 401  | User not authenticated  |
-
-**Response Body**
-| Key     | Location | Type      | Description                                                         |
-| ------- | -------- | --------- | ------------------------------------------------------------------- |
-| -       | JSON     | String[]  | A list of all the party IDs the currently authenticated user is in  |
-
-<hr> 
-
-### View Parties
-This API returns a list of all the party IDs the current user is in. 
-
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L109)).
-
-**Endpoint:** `GET /parties/`
 
 **Response Codes**
 | Code | Description             |
@@ -146,7 +125,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 ### View Party Metadata
 This API returns information about a party. The current user must belong to the party for which the ID was specified.
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L139)).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L82)).
 
 **Endpoint:** `GET /parties/<party_id>/`
 
@@ -178,7 +157,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 ### Join Party
 This API allows the current user to join the party of the specified id. 
 
-This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L121)).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/7c912960aa72cc106fbe9e14eef482120fbe2919/backend/django/app/views.py#L64)).
 
 **Endpoint:** Python server: `POST /parties/join/`
 
