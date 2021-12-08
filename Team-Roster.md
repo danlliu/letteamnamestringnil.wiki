@@ -3,7 +3,7 @@
 >  Created digital prototypes for UIUX testing using Adobe XD, and took notes on UIUX interviews. Designed the final user interface workflow and linking together front-end logic with back-end API.
 
 ## Alexander Londal (back-end team)
->  Designed and implemented the machine learning models used to generate character sheets. Implemented integration of ML models with back-end API.
+>  Collected and cleaned training data. Designed and implemented the machine learning models used to generate character sheets. Implemented integration of ML models with back-end API.
 
 ## Alexis Covacha (front-end team)
 >  Designed the final user interface workflow and implemented front-end communication with API. Designed the API documentation for the Wiki.
