@@ -16,6 +16,9 @@ Our backend is what is used in production to generate character sheets, analyze 
 - Django
 - TensorFlow
 - NumPy
+- Pandas
+- SKLearn
+- Tqdm
 - PostgreSQL
 
 # Machine Learning
