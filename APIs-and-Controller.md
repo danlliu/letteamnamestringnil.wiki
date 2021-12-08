@@ -412,7 +412,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 **Response Body:**
 | Key        | Location | Type       | Description                         |
 | ---------- | -------- | ---------- | ----------------------------------- |
-| `Spells`   | JSON     | Spells[]   | List of party spell descriptions    |
+| `spells`   | JSON     | spells[]   | List of party spell descriptions    |
 
 **`Spells` is a list containing**
 | Key          | Type    | Description                             |
