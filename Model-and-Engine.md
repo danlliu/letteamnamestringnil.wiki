@@ -17,7 +17,7 @@ This is a database that will hold the data used to train our synergy classificat
 ## Character Sheet Generator
 This program will access the [Training Data database](#training-data) as well as locally stored training data (used for initial training) and use it to create a model to generate character sheets. This component's API will allow the user to suggest certain parts of the character sheet (class, alignment, race, and level), which will be incorporated into the generation process. After a character sheet has been generated, this component will send the sheet to the [Character Sheet Handler](#character-sheet-handler), which will store it and send it to the user.
 
-In order to follow the character creation rules of DnD and prevent overfitting, creation is done is multiple stages, and certain meaningless factors are chosen at random (or pseudo-random) in order to create some variety between generated characters.
+In order to follow the character creation rules of Dungeons and Dragons and to create more accurate models, creation is done is multiple stages, and certain meaningless factors are chosen at random (or pseudo-random) in order to create some variety between generated characters.
 
 This component will be written in Python using TensorFlow and Keras as part of our Django server.
 
