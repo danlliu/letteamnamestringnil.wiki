@@ -419,6 +419,7 @@ This API is implemented ([views.py](https://github.com/danlliu/letteamnamestring
 | ------------ | ------- | --------------------------------------- |
 | `spell_lvl`  | String  | The spell level                         |
 | `username`   | String  | The spell owner's username              |
+| `spell_name` | String  | The spell name                          |
 | `spell_type` | String  | The spell type (ATK, HEAL, or DEF/UTIL) |
 | `damage_type`| String  | The spell damage type (ATK spells only) |
 | `damage_done`| String  | The spell damage (ATK spells only)      |
