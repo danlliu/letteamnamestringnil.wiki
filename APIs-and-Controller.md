@@ -392,7 +392,7 @@ This API is implemented (TODO: link to code).
 ## Synergy APIs
 ### Analyze party synergy
 
-This API returns a list summarizing every spell for every player in the party. This information provides useful information to identify potential spell synergies, unique to the current game.    
+This API returns a list summarizing every spell for every player in the party. This information provides useful information to identify potential spell synergies.   
 
 This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/4226167b1580563d40231a399d373c48bb8826e0/backend/django/app/views.py#L215)).
 
