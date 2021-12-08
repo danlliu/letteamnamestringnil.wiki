@@ -15,9 +15,11 @@ The second category is the app, which will run on users' phones in Swift. The ap
 This is a database that will hold the data used to train our synergy classification and character sheet generation ML models. We plan to use PostgreSQL for this database. To construct this database, we will use scripts and manual work to clean data (character sheet PDFs) available on the official Dungeons & Dragons website.
 
 ## Character Sheet Generator
-This program will access the [Training Data database](#training-data) and use it to create a model to generate character sheets. This component's API will allow the user to suggest certain parts of the character sheet (race, background, etc.), which will be incorporated into the generation process. After a character sheet has been generated, this component will send the sheet to the [Character Sheet Handler](#character-sheet-handler), which will store it and send it to the user.
+This program will access the [Training Data database](#training-data) as well as locally stored training data (used for initial training) and use it to create a model to generate character sheets. This component's API will allow the user to suggest certain parts of the character sheet (class, alignment, race, and level), which will be incorporated into the generation process. After a character sheet has been generated, this component will send the sheet to the [Character Sheet Handler](#character-sheet-handler), which will store it and send it to the user.
 
-This component will be written in Python using TensorFlow as part of our Django server.
+In order to follow the character creation rules of DnD and prevent overfitting, creation is done is multiple stages, and certain meaningless factors are chosen at random (or pseudo-random) in order to create some variety between generated characters.
+
+This component will be written in Python using TensorFlow and Keras as part of our Django server.
 
 ## Player Classifier
 This program will access the [Training Data database](#training-data) and use it to create a model to classify players and quantify parties' synergy. This component's API provides only those two functions. After a player has been classified or a party's synergy has been calculated, this component will instruct the [Character Sheet Handler](#character-sheet-handler) to store the classification or synergy and reply to the user.
