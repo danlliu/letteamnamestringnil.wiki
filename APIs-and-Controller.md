@@ -12,7 +12,7 @@ Our backend consists of a Django server using PostgreSQL as a database. Django's
 ### Create Account
 This API creates a new user account.
 
-This API is implemented (TODO: link to code).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L86)).
 
 **Endpoint:** Python server: `PUT /user/`
 
@@ -35,7 +35,7 @@ This API is implemented (TODO: link to code).
 ### Login
 This API logs in the user to their account.
 
-This API is implemented (TODO: link to code).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L86)).
 
 **Endpoint:** Python server: `POST /user/`
 
@@ -58,7 +58,7 @@ This API is implemented (TODO: link to code).
 ### View User Info
 This API views information about the user's account.
 
-This API is implemented (TODO: link to code).
+This API is implemented ([views.py](https://github.com/danlliu/letteamnamestringnil/blob/b6a605cc4e8361a94209dfd95fef86a28a55e217/backend/django/app/views.py#L86)).
 
 **Endpoint:** Python server: `GET /user/`
 
