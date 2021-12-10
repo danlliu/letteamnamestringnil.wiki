@@ -33,7 +33,7 @@ This component is integrated with the API, and written in Python using Django.
 ## Spell Analysis Handler
 This program retrieves all party spells from user database and summarizes convenient information about each spell to help players identify spell synergies.
 
-This component will be written in Swift and will run on users' phones.
+On the front-end, this component will be written in Swift and will run on users' phones. The API call is written in Python using Django. 
 
 ## Core Data/CloudKit
 This component will store our app's production data (party data, character sheets, etc.). Apple's CloudKit allows us to use our users' iCloud storage to store our app data, and it also allows us to group users together in parties and make certain pieces of data accessible to all party members. This component is used by the [Character Sheet Handler](#character-sheet-handler) and [Party Handler](#party-handler) to store data.
