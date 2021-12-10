@@ -28,7 +28,7 @@ This component will be written in Python using TensorFlow, Pandas, NumPy and Ker
 ## Player Classifier
 The Player Classifier breaks generated characters up into three categories: Player Characters, Friendly NPCs, and Enemy NPCs.  This allows for the different types of characters to be viewed separately by Dungeon Masters and Players.
 
-This component is integrated with the API.
+This component is integrated with the API, and written in Python using Django.
 
 ## Spell Analysis Handler
 This program retrieves all party spells from user database and summarizes convenient information about each spell to help players identify spell synergies.
