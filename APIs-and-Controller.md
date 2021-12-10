@@ -199,33 +199,53 @@ This API is not yet implemented.
 | 400  | Improper request format      |
 | 401  | Invalid authentication       |
 
-**Response Body:** The response body is a JSON `CharacterSheet`, which looks like (TODO: this is out of date):
+**Response Body:** The response body is a JSON `CharacterSheet`, which looks like:
 <a id="charactersheet-json"></a>
 | Key             | Location | Type      | Description                                                                            |
 | --------------- | -------- | --------- | -------------------------------------------------------------------------------------- |
-| `id`            | JSON     | String    | The unique identifier of the new character sheet                                       |
+| `name`          | JSON     | String    | The name of the character                                                              |
 | `class`         | JSON     | String    | The character's class, e.g. "paladin".                                                 |
+| `is_npc`         | JSON     | String    |Whether the character is an NPC.                                                |
+| `is_friendly`    | JSON     | String    | Whether the character is friendly. N/A for non-NPCs.                                  |
 | `level`         | JSON     | Integer   | The character's level (starting at 1).                                                 |
-| `xp`            | JSON     | Integer   | The character's experience points.                                                     |
-| `background`    | JSON     | String    | The character's background, e.g. "noble".                                              |
 | `race`          | JSON     | String    | The character's race, e.g. "dwarf".                                                    |
+| `background`    | JSON     | String    | The character's background, e.g. "noble".                                              |
 | `alignment`     | JSON     | Integer   | The character's alignment. 0 (lawful good) through 8 (chaotic evil).                   |
-| `stats`         | JSON     | Integer{} | The character's scores for each stat (integers for "strength", "dexterity", etc.).     |
-| `skills`        | JSON     | String[]  | The character's proficient skills (e.g. "acrobatics").                                 |
-| `perception`    | JSON     | Integer   | The character's passive wisdom/perception.                                             |
-| `proficiencies` | JSON     | String[]  | An array of the character's other proficiencies (e.g. "warhammers").                   |
-| `languages`     | JSON     | String[]  | Languages that the character knows.                                                    |
-| `saving_throws` | JSON     | String[]  | The character's proficient saving throws (e.g. "intelligence").                        |
-| `features`      | JSON     | String[]  | An array of the character's traits (e.g. "darkvision").                                |
-| `hit_dice`      | JSON     | Integer[] | A pair. The first element is the number of hit dice and the second is the type of die. |
+| `experience_points`            | JSON     | Integer   | The character's experience points.                                             |
+| `inspiration`            | JSON     | Integer   | The character's inspiration.                                             |
+| `proficiency_bonus`            | JSON     | Integer   | The character's proficiency bonus.                                             |
+| `passive_wisdom`    | JSON     | Integer   | The character's passive wisdom/perception.                                             |
+| `other_proficiencies_skills` | JSON     | String  | A list of the character's other proficiencies (e.g. "warhammers").                   |
+| `armor_class` | JSON     | Integer  | The character's armor class.                 |
+| `initiative` | JSON     | Integer  | The character's initiative.                 |
+| `speed` | JSON     | Integer  | The character's speed.                 |
 | `max_hp`        | JSON     | Integer   | The maximum number of hit points of the character.                                     |
-| `temporary_hp`  | JSON     | Integer   | Temporary hit points that the character has from spells or abilities.                  |
-| `spells`        | JSON     | String[]  | An array of spells that the character knows (e.g. "sacred flame").                     |
-| `equipment`     | JSON     | String[]  | An array of items that the character has (e.g. "greataxe").                            |
-| `personality`   | JSON     | String    | A description of the character's personality traits.                                   |
-| `ideals`        | JSON     | String    | A description of the character's ideals.                                               |
-| `bonds`         | JSON     | String    | A description of the character's bonds.                                                |
-| `flaws`         | JSON     | String    | A description of the character's flaws.                                                |
+| `cur_hp`  | JSON     | Integer   | Current hit points that the character has left.                  |
+| `temp_hp`  | JSON     | Integer   | Temporary hit points that the character has from spells or abilities.                  |
+| `hit_dice`      | JSON     | Integer | The number of hit dice. |
+| `death_save_success`      | JSON     | Integer | The number of death save successes. |
+| `death_save_failure`      | JSON     | Integer | The number of death save failures. |
+| `attacks`      | JSON     | String | The character's attacks. |
+| `equipment`      | JSON     | String | The character's equipment. |
+| `traits`      | JSON     | String | The character's traits. |
+| `ideals`      | JSON     | String | The character's ideals. |
+| `bonds`      | JSON     | String | The character's bonds. |
+| `flaws`      | JSON     | String | The character's flaws. |
+| `features_and_traits`      | JSON     | String | The character's features and traits. |
+| `age`      | JSON     | Integer | The character's age (in years). |
+| `eyes`      | JSON     | String | The character's eyes (a description). |
+| `height`      | JSON     | String | The character's height. |
+| `weight`      | JSON     | String | The character's weight. |
+| `backstory`      | JSON     | String? | The character's backstory, if any. |
+| `dark_gifts`      | JSON     | String? | The character's dark gifts, if any. |
+| `features`      | JSON     | String? | The character's features, if any. |
+| `allies`      | JSON     | String? | The character's allies, if any. |
+| `treasure`      | JSON     | String? | The character's treasure, if any. |
+| `spells` | JSON | Object{} | A description of the spells that the character owns and the level of each spell. |
+| `notes`      | JSON     | String? | Notes about the character, if any. |
+| `abilities`  | JSON     | Integer{} | The character's scores for each stat (integers for "strength", "dexterity", etc.).     |
+| `saving`  | JSON     | Boolean{} | Whether each ability is saving for the character (booleans for "strength", "dexterity", etc.).     |
+| `skills`        | JSON     | Boolean{}  | The character's proficient skills (e.g. {"acrobatics": true}).                             |
 
 <hr>
 
