@@ -25,6 +25,11 @@ The model is modular, allowing for changes to what attributes effect different g
 
 This component will be written in Python using TensorFlow, Pandas, NumPy and Keras (as part of Tensorflow) as part of our Django server.
 
+## Player Classifier
+The Player Classifier breaks generated characters up into three categories: Player Characters, Friendly NPCs, and Enemy NPCs.  This allows for the different types of characters to be viewed separately by Dungeon Masters and Players.
+
+This component is integrated with the API.
+
 ## Spell Analysis Handler
 This program retrieves all party spells from user database and summarizes convenient information about each spell to help players identify spell synergies.
 
