@@ -25,10 +25,10 @@ The model is modular, allowing for changes to what attributes effect different g
 
 This component will be written in Python using TensorFlow, Pandas, NumPy and Keras (as part of Tensorflow) as part of our Django server.
 
-## Player Classifier
-This program will access the [Training Data database](#training-data) and use it to create a model to classify players and quantify parties' synergy. This component's API provides only those two functions. After a player has been classified or a party's synergy has been calculated, this component will instruct the [Character Sheet Handler](#character-sheet-handler) to store the classification or synergy and reply to the user.
+## Spell Analysis Handler
+This program retrieves all party spells from user database and summarizes convenient information about each spell to help players identify spell synergies.
 
-This component will be written in Python using TensorFlow as part of our Django server.
+This component will be written in Swift and will run on users' phones.
 
 ## Core Data/CloudKit
 This component will store our app's production data (party data, character sheets, etc.). Apple's CloudKit allows us to use our users' iCloud storage to store our app data, and it also allows us to group users together in parties and make certain pieces of data accessible to all party members. This component is used by the [Character Sheet Handler](#character-sheet-handler) and [Party Handler](#party-handler) to store data.
